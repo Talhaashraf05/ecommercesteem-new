@@ -27,7 +27,7 @@ describe("routePath", () => {
     expect((d.match(/Q/g) ?? []).length).toBe(2);
   });
 
-  it("bows each segment upward (control point above the endpoints)", () => {
+  it("bows an eastward segment upward (control point above the endpoints)", () => {
     const d = routePath([
       { x: 0, y: 50 },
       { x: 100, y: 50 },
@@ -35,6 +35,16 @@ describe("routePath", () => {
     const control = d.match(/Q([\d.-]+) ([\d.-]+)/);
     expect(control).not.toBeNull();
     expect(Number(control![2])).toBeLessThan(50); // smaller y = higher on the map
+  });
+
+  it("bows a westward segment downward so a return leg does not retrace the outbound arc", () => {
+    const d = routePath([
+      { x: 100, y: 50 },
+      { x: 0, y: 50 },
+    ]);
+    const control = d.match(/Q([\d.-]+) ([\d.-]+)/);
+    expect(control).not.toBeNull();
+    expect(Number(control![2])).toBeGreaterThan(50);
   });
 });
 

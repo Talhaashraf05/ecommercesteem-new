@@ -14,7 +14,7 @@ import type { TimelineItem } from "@/content/schemas";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { MAP_H, MAP_W, VB_H, VB_Y, project } from "@/features/office-map/project";
+import { MAP_H, MAP_W, VB_H, VB_Y, markerPercent, project } from "@/features/office-map/project";
 import { WORLD_DOTS } from "@/features/office-map/world-dots";
 import { sectionProgress } from "@/features/experience/timeline";
 import { subscribeToTicker } from "@/lib/animation/ticker";
@@ -65,6 +65,7 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
   const olRef = useRef<HTMLOListElement>(null);
   const pinRefs = useRef<(SVGCircleElement | null)[]>([]);
   const pinRingRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const capRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
@@ -132,6 +133,9 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
       pinRingRefs.current.forEach((ring) => {
         if (ring) ring.style.opacity = "";
       });
+      tagRefs.current.forEach((tag) => {
+        if (tag) tag.style.opacity = "";
+      });
       capRefs.current.forEach((cap) => {
         if (!cap) return;
         cap.style.opacity = "";
@@ -166,8 +170,12 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
       }
 
       const f = p * (n - 1);
+      const pinOpacity = (i: number) => (i <= f ? "1" : Math.max(PIN_DIM, 1 - (i - f) * 0.9).toFixed(3));
       pinRefs.current.forEach((pin, i) => {
-        if (pin) pin.style.opacity = i <= f ? "1" : Math.max(PIN_DIM, 1 - (i - f) * 0.9).toFixed(3);
+        if (pin) pin.style.opacity = pinOpacity(i);
+      });
+      tagRefs.current.forEach((tag, i) => {
+        if (tag) tag.style.opacity = pinOpacity(i);
       });
       capRefs.current.forEach((cap, i) => {
         if (!cap) return;
@@ -270,22 +278,22 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
           <div className="relative mt-12 lg:motion-safe:mt-10">
             {/* Dotted world map with the journey route, waypoints and the travelling marker.
                 Decorative: every milestone is also read as text in the list below. */}
-            <div aria-hidden="true" className="mx-auto w-full lg:motion-safe:max-w-[74rem]">
+            <div aria-hidden="true" className="relative mx-auto w-full lg:motion-safe:max-w-[74rem]">
               <svg ref={svgRef} viewBox={`0 ${VB_Y} ${MAP_W} ${VB_H}`} className="block h-auto w-full" focusable="false">
                 <path d={DOTS_PATH} strokeWidth={1.6} strokeLinecap="round" className="stroke-line-strong" fill="none" />
                 {/* Base route track under the red reveal. */}
-                <path ref={routeRef} d={routeD} fill="none" strokeWidth={0.9} strokeLinecap="round" strokeLinejoin="round" className="stroke-line-strong" />
+                <path ref={routeRef} d={routeD} fill="none" strokeWidth={0.45} strokeDasharray="1.2 1.2" strokeLinecap="round" strokeLinejoin="round" className="stroke-line-strong" />
                 {/* Red route: drawn fully by default; the pinned frame reveals it on scroll. */}
                 <path
                   ref={revealRef}
                   d={routeD}
                   pathLength={1}
                   fill="none"
-                  strokeWidth={1.4}
+                  strokeWidth={0.75}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   className="stroke-brand [stroke-dasharray:1] [stroke-dashoffset:0] lg:motion-safe:[stroke-dashoffset:1] lg:motion-safe:will-change-[stroke-dashoffset]"
-                  style={{ filter: "drop-shadow(0 0 0.35rem var(--brand-glow))" }}
+                  style={{ filter: "drop-shadow(0 0 0.15rem var(--brand-glow))" }}
                 />
                 {pts.map((pt, i) => (
                   <g key={`${items[i].year}-${items[i].title}`}>
@@ -295,8 +303,8 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
                       }}
                       cx={pt.x}
                       cy={pt.y}
-                      r={3.4}
-                      strokeWidth={0.7}
+                      r={2.8}
+                      strokeWidth={0.45}
                       fill="none"
                       className="stroke-brand opacity-0"
                     />
@@ -306,22 +314,40 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
                       }}
                       cx={pt.x}
                       cy={pt.y}
-                      r={1.7}
+                      r={1.15}
                       className="fill-brand"
                     />
                   </g>
                 ))}
                 {/* Travelling marker: hidden until the pinned frame positions it. */}
-                <g ref={markerRef} className="opacity-0" style={{ filter: "drop-shadow(0 0 0.5rem var(--brand-glow))" }}>
-                  <circle ref={ringRef} r={2.4} strokeWidth={0.8} fill="none" className="stroke-brand" />
-                  <circle r={2.4} className="fill-brand" />
+                <g ref={markerRef} className="opacity-0" style={{ filter: "drop-shadow(0 0 0.3rem var(--brand-glow))" }}>
+                  <circle ref={ringRef} r={1.6} strokeWidth={0.4} fill="none" className="stroke-brand-glow" />
+                  <circle r={1.6} className="fill-brand-glow" />
                 </g>
               </svg>
+              {/* Country pills above the waypoints (first visit only). Dimmed with their pin
+                  until the journey reaches them. */}
+              {items.map((item, i) => {
+                if (!item.tag || items.findIndex((o) => o.tag === item.tag) !== i) return null;
+                const { left, top } = markerPercent(item.lon, item.lat);
+                return (
+                  <span
+                    key={item.tag}
+                    ref={(el) => {
+                      tagRefs.current[i] = el;
+                    }}
+                    className="pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full border border-line bg-surface-glass px-2 py-0.5 text-xs font-semibold tracking-wider text-fg backdrop-blur-md"
+                    style={{ left: `${left.toFixed(3)}%`, top: `calc(${top.toFixed(3)}% - 0.75rem)` }}
+                  >
+                    {item.tag}
+                  </span>
+                );
+              })}
             </div>
 
             {/* Milestones. Flowing list on mobile / reduced motion; on the pinned map they stack
                 into one caption card over the map, cross-fading to the focused milestone. */}
-            <div className="relative mt-10 lg:motion-safe:absolute lg:motion-safe:bottom-4 lg:motion-safe:left-4 lg:motion-safe:z-10 lg:motion-safe:mt-0 lg:motion-safe:w-[24rem] lg:motion-safe:rounded-3xl lg:motion-safe:border lg:motion-safe:border-line lg:motion-safe:bg-surface-card lg:motion-safe:p-7 lg:motion-safe:backdrop-blur-xl">
+            <div className="relative mt-10 lg:motion-safe:absolute lg:motion-safe:bottom-4 lg:motion-safe:left-4 lg:motion-safe:z-10 lg:motion-safe:mt-0 lg:motion-safe:w-[20rem] lg:motion-safe:rounded-3xl lg:motion-safe:border lg:motion-safe:border-line lg:motion-safe:bg-surface-card lg:motion-safe:p-7 lg:motion-safe:backdrop-blur-xl">
               {/* Left line beside the list; fills as the list scrolls (static under reduced motion). */}
               <span
                 aria-hidden="true"

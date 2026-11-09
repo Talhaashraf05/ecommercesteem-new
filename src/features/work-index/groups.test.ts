@@ -15,7 +15,8 @@ describe("work groups", () => {
     expect(slugsIn("amazon")).toEqual(expect.arrayContaining(["hulkfit", "sinkliners", "bluestem"]));
   });
   it("maps email and SEO to Retention & SEO", () => {
-    expect(slugsIn("retention")).toEqual(expect.arrayContaining(["huskey-parts", "revival"]));
+    expect(inGroup(["email-marketing"], "retention")).toBe(true);
+    expect(inGroup(["seo"], "retention")).toBe(true);
   });
   it("excludes studies with no service in the group", () => {
     expect(slugsIn("amazon")).not.toContain("revival");

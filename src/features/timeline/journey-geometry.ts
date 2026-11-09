@@ -12,8 +12,8 @@ export const projectWaypoints = (coords: readonly { lon: number; lat: number }[]
   coords.map(({ lon, lat }) => project(lon, lat, MAP_W, MAP_H));
 
 /**
- * SVG path through the waypoints, each segment a quadratic arc bowed toward the top of the
- * map — the curved flight-route look. A segment's control point depends only on that
+ * SVG path through the waypoints, each segment a quadratic arc bowed to the left of its
+ * direction of travel — the curved flight-route look. A segment's control point depends only on that
  * segment's endpoints, so any prefix `routePath(pts.slice(0, k + 1))` is exactly the start
  * of the full path: that's what lets the client measure each waypoint's distance along it.
  */
@@ -28,12 +28,11 @@ export const routePath = (pts: readonly Pt[], bow = 0.16): string => {
     const dx = b.x - a.x;
     const dy = b.y - a.y;
     const len = Math.hypot(dx, dy) || 1;
-    let nx = -dy / len;
-    let ny = dx / len;
-    if (ny > 0) {
-      nx = -nx; // bow consistently upward (toward smaller y)
-      ny = -ny;
-    }
+    // Bow to the left of travel: eastward hops arc up, westward hops arc down. A route that
+    // doubles back (Lahore → Dover → Tiranë) then traces two distinct arcs instead of
+    // drawing the return leg on top of the outbound one.
+    const nx = dy / len;
+    const ny = -dx / len;
     const cx = mx + nx * len * bow;
     const cy = my + ny * len * bow;
     d += ` Q${cx.toFixed(2)} ${cy.toFixed(2)} ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;

@@ -104,6 +104,12 @@ html.lenis body {
 }
 
 @layer base {
+  /* Tailwind v4 dropped the pointer cursor on buttons — restore it site-wide. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   /* Stride adaptive rem grid. Keep in sync with grid.config.ts. */
   html {
     font-size: 16px;

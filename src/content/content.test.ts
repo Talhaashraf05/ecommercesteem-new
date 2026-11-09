@@ -60,7 +60,7 @@ describe("services & pricing", () => {
 
 describe("case studies, faq, jobs", () => {
   it("validates", () => {
-    z.array(S.CaseStudySchema).length(5).parse(C.caseStudies);
+    z.array(S.CaseStudySchema).length(3).parse(C.caseStudies);
     z.array(S.FaqSchema).min(6).max(8).parse(C.homeFaq);
     z.array(S.JobSchema).min(1).parse(C.jobs);
   });

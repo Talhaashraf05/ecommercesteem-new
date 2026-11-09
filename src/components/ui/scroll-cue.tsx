@@ -1,9 +1,10 @@
 "use client";
 
 /**
- * Hero scroll cue: a round down-arrow button pinned to the bottom of a hero.
- * The chevron bobs down and back on a loop to draw the eye (driven by the
- * shared ticker, per ADR-0002 — never a self-running spring or CSS keyframe),
+ * Hero scroll cue: a bare down-arrow button pinned to the bottom of a hero.
+ * The chevron glides down through its box and fades, then re-enters from
+ * the top, on a loop to draw the eye (driven by the shared ticker, per
+ * ADR-0002 — never a self-running spring or CSS keyframe),
  * and a click smooth-scrolls to the section right after the hero.
  *
  * The bob runs only while the cue is on screen and is skipped under
@@ -14,12 +15,16 @@ import { useEffect, useRef } from "react";
 import { subscribeToTicker } from "@/lib/animation/ticker";
 import { ChevronDownIcon } from "./icons";
 
-const PERIOD = 1400; // ms per bob
-const TRAVEL = 8; // px the chevron dips down
+const PERIOD = 1800; // ms per glide
+const TRAVEL = 7; // px the chevron travels each side of centre
 const HEADER = 80; // fixed header (h-18 = 72px) plus a little breathing room
 
-// 0 → TRAVEL → 0 over one period: a down-only bob that reads as "go down".
-const dip = (t: number) => ((Math.sin(t * Math.PI * 2 - Math.PI / 2) + 1) / 2) * TRAVEL;
+// One period: ease in from -TRAVEL to +TRAVEL, faded in/out at the ends, so the
+// chevron reads as moving "down and through" rather than bouncing.
+const glide = (t: number) => {
+  const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  return { y: (eased * 2 - 1) * TRAVEL, opacity: Math.sin(t * Math.PI) };
+};
 
 interface LenisLike {
   scrollTo: (target: HTMLElement | number, opts?: { offset?: number }) => void;
@@ -44,9 +49,11 @@ export const ScrollCue = ({ label = "Scroll to content" }: { label?: string }) =
       if (unsubscribe) return;
       unsubscribe = subscribeToTicker(
         (time) => {
-          icon.style.transform = `translateY(${dip((time % PERIOD) / PERIOD).toFixed(2)}px)`;
+          const { y, opacity } = glide((time % PERIOD) / PERIOD);
+          icon.style.transform = `translateY(${y.toFixed(2)}px)`;
+          icon.style.opacity = opacity.toFixed(3);
         },
-        () => 24, // ~40fps is plenty for a soft bob
+        () => 16, // ~60fps: the glide crosses the circle, so keep it smooth
       );
     };
 
@@ -81,7 +88,7 @@ export const ScrollCue = ({ label = "Scroll to content" }: { label?: string }) =
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center justify-center rounded-full border border-line bg-surface-glass p-3 text-fg shadow-card backdrop-blur-md transition-colors duration-200 hover:border-brand/50 hover:text-brand-glow motion-reduce:transition-none"
+      className="group absolute bottom-8 left-1/2 z-10 flex size-12 -translate-x-1/2 items-center justify-center overflow-hidden text-fg transition-colors duration-200 hover:text-brand-glow motion-reduce:transition-none"
     >
       <span ref={iconRef} className="flex will-change-transform">
         <ChevronDownIcon className="size-5" />

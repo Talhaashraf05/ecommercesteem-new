@@ -9,7 +9,7 @@ const url =
 export const siteConfig = {
   name: "EcommerceSteem",
   description:
-    "E-commerce growth agency. We run Amazon, email and SEO for online brands — as one growth engine.",
+    "E-commerce growth agency. We run Amazon for online brands — ads, listings and account health as one growth engine.",
   url,
   ogImage: "/opengraph-image",
   twitterHandle: "",

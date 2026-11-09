@@ -52,6 +52,8 @@ export const ProcessStepSchema = z.object({
   number: z.string().regex(/^\d{2}$/),
   title: z.string(),
   description: z.string(),
+  timeframe: z.string(),
+  deliverables: z.array(z.string()).min(2).max(4),
 });
 
 export const ValueSchema = z.object({ title: z.string(), description: z.string() });
@@ -126,6 +128,8 @@ export const CaseStudySchema = z.object({
   workImage: z.string().startsWith("/images/").optional(),
   /** Landscape image: the /work hover preview and the case-study page hero. */
   hoverImage: z.string().startsWith("/images/").optional(),
+  /** Kept in content but left off the site (e.g. email & SEO work while those services are paused). */
+  hidden: z.boolean().optional(),
   verified: z.boolean(),
 });
 
@@ -155,6 +159,8 @@ export const TimelineItemSchema = z.object({
   body: z.string().max(140),
   /** Map waypoint for the scroll journey: a place label and its lon/lat (degrees). */
   place: z.string(),
+  /** Short pill drawn above the waypoint (e.g. "PAK"); omit for no label. Repeats of an earlier tag are not drawn again. */
+  tag: z.string().optional(),
   lon: z.number().min(-180).max(180),
   lat: z.number().min(-90).max(90),
   verified: z.boolean(),

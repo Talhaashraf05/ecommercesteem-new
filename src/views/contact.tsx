@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { clients, contactPage as copy, homeFaq, officeMarkers, offices, services, site } from "@/content";
+import { clients, contactPage as copy, homeFaq, officeMarkers, offices, site, visibleServices } from "@/content";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { CinematicHero } from "@/components/ui/cinematic-hero";
 import { Container } from "@/components/ui/container";
@@ -12,7 +12,7 @@ import { HeroScene } from "@/features/hero-scene/hero-scene";
 import { LogoMarquee } from "@/features/logo-marquee/logo-marquee";
 import { OfficeMap } from "@/features/office-map/office-map";
 
-const serviceOptions = services.map((s) => ({ value: s.slug, label: s.name }));
+const serviceOptions = visibleServices.map((s) => ({ value: s.slug, label: s.name }));
 const LINK = "text-fg transition-colors duration-200 hover:text-brand-glow";
 const CARD = "rounded-3xl border border-line bg-surface-glass p-6 backdrop-blur-md md:p-8";
 const H2 = "font-display text-display-sm font-semibold leading-title tracking-title text-fg";

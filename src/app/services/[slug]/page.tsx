@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/common/json-ld";
-import { getService, services } from "@/content";
+import { getService, visibleServices } from "@/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbLd, serviceLd } from "@/lib/structured-data";
 import { ServiceView } from "@/views/service";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => services.map((s) => ({ slug: s.slug }));
+export const generateStaticParams = () => visibleServices.map((s) => ({ slug: s.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

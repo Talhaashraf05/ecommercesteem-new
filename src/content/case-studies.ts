@@ -1,6 +1,6 @@
 import type { CaseStudy } from "./schemas";
 
-export const caseStudies: CaseStudy[] = [
+const allCaseStudies: CaseStudy[] = [
   {
     slug: "hulkfit",
     client: "HulkFit",
@@ -69,6 +69,7 @@ export const caseStudies: CaseStudy[] = [
     image: "/images/work/nfinity.webp",
     workImage: "/images/work/nfinity.webp",
     hoverImage: "/images/thumbnails/nfinity.webp",
+    hidden: true, // SEO is switched off site-wide
     verified: false,
   },
   {
@@ -92,6 +93,7 @@ export const caseStudies: CaseStudy[] = [
     image: "/images/work/revival.webp",
     workImage: "/images/work/revival.webp",
     hoverImage: "/images/thumbnails/revival.webp",
+    hidden: true, // email marketing is switched off site-wide
     verified: false,
   },
   {
@@ -118,5 +120,8 @@ export const caseStudies: CaseStudy[] = [
     verified: false,
   },
 ];
+
+/** Case studies shown on the site — excludes any flagged `hidden`. */
+export const caseStudies = allCaseStudies.filter((c) => !c.hidden);
 
 export const getCaseStudy = (slug: string): CaseStudy | undefined => caseStudies.find((c) => c.slug === slug);

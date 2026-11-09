@@ -171,7 +171,7 @@ export const serviceGroups = [
 
 export const getService = (slug: string): Service | undefined => services.find((s) => s.slug === slug);
 
-/** Services shown in nav + listings — excludes any flagged `hidden` (e.g. email & SEO, paused for now). */
+/** Services shown anywhere on the site (nav, listings, footer, pages, sitemap) — excludes any flagged `hidden` (email & SEO, paused for now). */
 export const visibleServices = services.filter((s) => !s.hidden);
 
 /** Service groups that still have at least one visible service. */

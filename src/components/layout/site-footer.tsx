@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { offices, services, site } from "@/content";
+import { visibleServices, offices, site } from "@/content";
 import { ButtonLink } from "@/components/ui/button";
 import { MailIcon, TrendingUpIcon } from "@/components/ui/icons";
 
@@ -74,7 +74,7 @@ export const SiteFooter = () => (
         <div>
           <h2 className={HEADING}>Services</h2>
           <ul className="flex flex-col gap-3 text-sm">
-            {services.map((s) => (
+            {visibleServices.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className={LINK}>
                   {s.name}
