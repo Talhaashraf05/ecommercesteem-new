@@ -13,7 +13,7 @@ import type { MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { animated, useSpringValue } from "@react-spring/web";
+import { animated, to, useSpringValue } from "@react-spring/web";
 import { subscribeToTicker } from "@/lib/animation/ticker";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 
@@ -39,8 +39,12 @@ const SCROLL_PER_CARD = 60; // vh of scroll per card
 // self-intersect. Vertical spacing between neighbours is RADIUS·sin(STEP) ≈ 730px,
 // clear of the card height (≤ ~460px; width is also capped by viewport height so
 // the focused card clears the heading on short screens).
-const RADIUS = 1350; // px — cylinder radius
+const RADIUS = 1350; // px — max cylinder radius (desktop)
 const STEP = 27; // deg between adjacent cards around the cylinder
+const CARD_GAP = 40; // px — min clear space between neighbours
+// Shrink the cylinder for small cards (mobile) so the gap tracks card height.
+const radiusFor = (cardH: number) =>
+  Math.min(RADIUS, (cardH * 1.05 + CARD_GAP) / Math.sin((STEP * Math.PI) / 180));
 // Index runs a small fraction past each end so the end cards stay near-centred with a
 // hint of motion (no dead lead-in, no early exit).
 const OVERSCAN = 0.2;
@@ -58,11 +62,11 @@ const backdropFrame = (i: number, v: number) => ({
   transform: `translateY(${(i - v) * 22}%) scale(1.6)`,
 });
 
-const cardFrame = (i: number, v: number) => {
+const cardFrame = (i: number, v: number, radius: number) => {
   const rel = i - v;
   const rad = (rel * STEP * Math.PI) / 180;
-  const y = RADIUS * Math.sin(rad);
-  const z = RADIUS * Math.cos(rad) - RADIUS; // focus at 0, others recede
+  const y = radius * Math.sin(rad);
+  const z = radius * Math.cos(rad) - radius; // focus at 0, others recede
   const d = Math.abs(i - v);
   return {
     transform: `translate3d(0px, ${y}px, ${z}px) rotateX(${rel * STEP}deg) translate(-50%, -50%)`,
@@ -83,6 +87,8 @@ const PortfolioStackInner = ({ heading, items, priority = false }: PortfolioStac
   const headlineElRef = useRef<HTMLSpanElement>(null);
   const linkRef = useRef<HTMLAnchorElement>(null);
   const f = useSpringValue(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const radius = useSpringValue(RADIUS);
   // Flipped after mount so SSR markup matches; only affects card tab order.
   const [reduce, setReduce] = useState(false);
 
@@ -94,6 +100,11 @@ const PortfolioStackInner = ({ heading, items, priority = false }: PortfolioStac
       () => {
         const el = sectionRef.current;
         if (!el) return;
+        const card = stageRef.current?.firstElementChild;
+        if (card instanceof HTMLElement) {
+          const r = radiusFor(card.offsetHeight);
+          if (r !== radius.get()) radius.set(r);
+        }
         const total = el.offsetHeight - window.innerHeight; // pinned scroll length
         const p = Math.min(Math.max(-el.getBoundingClientRect().top / Math.max(1, total), 0), 1);
         const target = p * (count - 1 + OVERSCAN * 2) - OVERSCAN;
@@ -118,7 +129,7 @@ const PortfolioStackInner = ({ heading, items, priority = false }: PortfolioStac
       },
       () => 0,
     );
-  }, [f, count, items]);
+  }, [f, radius, count, items]);
 
   // next/link navigates to its `href` prop, which stays at the first item; route plain
   // clicks to the focused card instead. Modified clicks fall through to the browser,
@@ -170,15 +181,15 @@ const PortfolioStackInner = ({ heading, items, priority = false }: PortfolioStac
         )}
 
         {/* 3D stage — cards on a cylinder; preserve-3d sorts them by depth. */}
-        <div className="absolute inset-0 [perspective:118.75rem] [transform-style:preserve-3d] motion-reduce:static motion-reduce:grid motion-reduce:gap-6 motion-reduce:[perspective:none] md:motion-reduce:grid-cols-2 lg:motion-reduce:grid-cols-3">
+        <div ref={stageRef} className="absolute inset-0 [perspective:118.75rem] [transform-style:preserve-3d] motion-reduce:static motion-reduce:grid motion-reduce:gap-6 motion-reduce:[perspective:none] md:motion-reduce:grid-cols-2 lg:motion-reduce:grid-cols-3">
           {items.map((item, i) => (
             <animated.div
               key={item.slug}
               suppressHydrationWarning
               className="absolute left-1/2 top-1/2 aspect-[16/9] w-[min(92vw,62rem,max(16rem,calc((100lvh-19.5rem)*1.78)))] overflow-hidden rounded-3xl bg-surface shadow-2xl [backface-visibility:hidden] [will-change:transform] motion-reduce:static motion-reduce:w-full motion-reduce:opacity-100! motion-reduce:transform-none! motion-reduce:shadow-none"
               style={{
-                transform: f.to((v) => cardFrame(i, v).transform),
-                opacity: f.to((v) => cardFrame(i, v).opacity),
+                transform: to([f, radius], (v, r) => cardFrame(i, v, r).transform),
+                opacity: f.to((v) => cardFrame(i, v, RADIUS).opacity),
               }}
             >
               <Link

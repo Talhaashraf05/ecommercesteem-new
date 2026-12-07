@@ -111,8 +111,10 @@ html.lenis body {
   }
 
   /* Stride adaptive rem grid. Keep in sync with grid.config.ts. */
+  /* Above 1440px scale up in CSS (matches AdaptiveGrid coef=1) so first paint is
+     already full size instead of jumping after hydration. */
   html {
-    font-size: 16px;
+    font-size: max(16px, 1.111111vw);
   }
   @media (max-width: 1440px) {
     html {
