@@ -33,7 +33,12 @@ export const aboutPage = {
     heading: "Where we work",
     lead: { text: "Three hubs across three continents, one team running your growth around the clock.", verified: false },
     /** `{name}` and `{address}` are filled from `site.parentCompany`. */
-    parentLine: "EcommerceSteem is part of {name}, {address}.",
+    sisterCompany: {
+      eyebrow: "Sister company · Web & Software Engineering",
+      title: "{name}",
+      body: "{name} is our sister company for web development, custom software, and digital builds — giving clients dedicated engineering alongside their Amazon growth.",
+      locationLabel: "Registered in the United Kingdom · {address}",
+    },
   },
   clientsLabel: "Brands we've grown",
   team: {

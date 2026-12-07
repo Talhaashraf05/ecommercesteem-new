@@ -40,6 +40,10 @@ export const routePath = (pts: readonly Pt[], bow = 0.16): string => {
   return d;
 };
 
+/** Curved branch arcs fanning out from one origin pin to multiple target coordinates. */
+export const branchPaths = (origin: Pt, targets: readonly Pt[], bow = 0.14): string[] =>
+  targets.map((target) => routePath([origin, target], bow));
+
 /**
  * Overall scroll progress `p` (0..1) split into the current segment and the fraction
  * travelled along it, so every milestone gets an equal share of the scroll distance and
