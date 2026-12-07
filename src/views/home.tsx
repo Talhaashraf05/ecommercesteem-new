@@ -13,19 +13,19 @@ import { PortfolioStack } from "@/features/portfolio-stack/portfolio-stack";
 import { ServiceCards } from "@/features/service-cards/service-cards";
 import { StatsBento } from "@/features/stats-bento/stats-bento";
 
-// The four services shown in "What we run" (Listings & A+ is covered under account management).
-const RUN_SLUGS = ["amazon-account-management", "amazon-ppc", "email-marketing", "seo"] as const;
+// The three services shown in "What we run".
+const RUN_SLUGS = ["amazon-account-management", "amazon-ppc", "amazon-listings-a-plus"] as const;
 
 const copy = {
   hero: {
-    eyebrow: "E-commerce growth agency",
+    eyebrow: "Amazon growth agency",
     title: "Build. Grow. Scale.",
-    subtitle: "We run Amazon, email and SEO for e-commerce brands — as one growth engine.",
+    subtitle: "We run Amazon for e-commerce brands — ads, listings and account health as one growth engine.",
   },
   logos: clients,
   wave: {
     eyebrow: "One growth engine",
-    title: "Amazon, email & SEO — run as one",
+    title: "Amazon",
     body: "Most brands run each channel in isolation. We connect marketplace, social and search so every dollar of spend lifts the others — with one team, one strategy and one report.",
   },
 };

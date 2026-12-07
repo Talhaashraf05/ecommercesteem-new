@@ -1,0 +1,570 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - link "Skip to content" [ref=e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e5]:
+      - generic [ref=e6]:
+        - link "EcommerceSteem home" [ref=e7] [cursor=pointer]:
+          - /url: /
+          - img "EcommerceSteem" [ref=e8]
+        - generic [ref=e9]:
+          - link "Book a free audit" [ref=e10] [cursor=pointer]:
+            - /url: /contact
+          - button "Open menu" [ref=e11]
+    - main [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e18]:
+          - generic [ref=e19]: About
+          - heading "From vision to digital leadership" [level=1] [ref=e22]
+          - paragraph [ref=e23]: "EcommerceSteem was founded with one vision: to make e-commerce growth simple, effective, and accessible for businesses of all sizes. What started as a small, passionate team of marketers has evolved into a full-service digital solutions provider, serving clients worldwide."
+          - generic [ref=e24]:
+            - link "Book a free audit" [ref=e25] [cursor=pointer]:
+              - /url: /contact
+            - link "See our work" [ref=e33] [cursor=pointer]:
+              - /url: /work
+          - generic [ref=e34]:
+            - generic [ref=e35]:
+              - term [ref=e36]: Brands served
+              - definition [ref=e37]:
+                - generic [ref=e38]:
+                  - generic [ref=e39]: 500+
+                  - text: 500+
+            - generic [ref=e40]:
+              - term [ref=e41]: Countries
+              - definition [ref=e42]:
+                - generic [ref=e43]:
+                  - generic [ref=e44]: 70+
+                  - text: 70+
+            - generic [ref=e45]:
+              - term [ref=e46]: Projects delivered
+              - definition [ref=e47]:
+                - generic [ref=e48]:
+                  - generic [ref=e49]: 1000+
+                  - text: 1000+
+        - button "Scroll to content" [ref=e50]
+      - region [ref=e54]:
+        - generic [ref=e56]:
+          - generic [ref=e57]: Our journey
+          - heading "How we got here" [level=2] [ref=e60]:
+            - generic [aria-hidden] [ref=e61]:
+              - generic [ref=e62]: H
+              - generic [ref=e63]: o
+              - generic [ref=e64]: w
+            - generic [aria-hidden] [ref=e65]:
+              - generic [ref=e66]: w
+              - generic [ref=e67]: e
+            - generic [aria-hidden] [ref=e68]:
+              - generic [ref=e69]: g
+              - generic [ref=e70]: o
+              - generic [ref=e71]: t
+            - generic [aria-hidden] [ref=e72]:
+              - generic [ref=e73]: h
+              - generic [ref=e74]: e
+              - generic [ref=e75]: r
+              - generic [ref=e76]: e
+          - generic [ref=e77]:
+            - generic [aria-hidden] [ref=e78]:
+              - generic: PAK
+              - generic: USA
+              - generic: ALB
+              - generic: UK
+            - list [ref=e106]:
+              - listitem [ref=e107]:
+                - paragraph [ref=e109]: Lahore, Pakistan
+                - paragraph [ref=e110]: "2018"
+                - heading "Founded" [level=3] [ref=e111]
+                - paragraph [ref=e112]: EcommerceSteem starts with a small team and its first e-commerce clients on Upwork.
+              - listitem [ref=e113]:
+                - paragraph [ref=e115]: Dover, United States
+                - paragraph [ref=e116]: "2020"
+                - heading "Amazon, end to end" [level=3] [ref=e117]
+                - paragraph [ref=e118]: First Amazon brands under full account management — PPC, listings and account health.
+              - listitem [ref=e119]:
+                - paragraph [ref=e121]: Tiranë, Albania
+                - paragraph [ref=e122]: "2022"
+                - heading "Albania office" [level=3] [ref=e123]
+                - paragraph [ref=e124]: A second hub opens in Tiranë.
+              - listitem [ref=e125]:
+                - paragraph [ref=e127]: Lahore, Pakistan
+                - paragraph [ref=e128]: "2023"
+                - heading "Email & SEO" [level=3] [ref=e129]
+                - paragraph [ref=e130]: The Lahore team expands and email marketing and SEO join the Amazon practice.
+              - listitem [ref=e131]:
+                - paragraph [ref=e133]: Suffolk, United Kingdom
+                - paragraph [ref=e134]: "2024"
+                - heading "Dev Steem LTD" [level=3] [ref=e135]
+                - paragraph [ref=e136]: The UK parent company is registered.
+              - listitem [ref=e137]:
+                - paragraph [ref=e139]: 70+ countries
+                - paragraph [ref=e140]: Today
+                - heading "500+ brands" [level=3] [ref=e141]
+                - paragraph [ref=e142]: Brands grown across 70+ countries.
+      - region [ref=e143]:
+        - generic [ref=e144]:
+          - heading "Driving growth, building trust, creating impact" [level=2] [ref=e145]:
+            - generic [aria-hidden] [ref=e146]:
+              - generic [ref=e147]: D
+              - generic [ref=e148]: r
+              - generic [ref=e149]: i
+              - generic [ref=e150]: v
+              - generic [ref=e151]: i
+              - generic [ref=e152]: "n"
+              - generic [ref=e153]: g
+            - generic [aria-hidden] [ref=e154]:
+              - generic [ref=e155]: g
+              - generic [ref=e156]: r
+              - generic [ref=e157]: o
+              - generic [ref=e158]: w
+              - generic [ref=e159]: t
+              - generic [ref=e160]: h
+              - generic [ref=e161]: ","
+            - generic [aria-hidden] [ref=e162]:
+              - generic [ref=e163]: b
+              - generic [ref=e164]: u
+              - generic [ref=e165]: i
+              - generic [ref=e166]: l
+              - generic [ref=e167]: d
+              - generic [ref=e168]: i
+              - generic [ref=e169]: "n"
+              - generic [ref=e170]: g
+            - generic [aria-hidden] [ref=e171]:
+              - generic [ref=e172]: t
+              - generic [ref=e173]: r
+              - generic [ref=e174]: u
+              - generic [ref=e175]: s
+              - generic [ref=e176]: t
+              - generic [ref=e177]: ","
+            - generic [aria-hidden] [ref=e178]:
+              - generic [ref=e179]: c
+              - generic [ref=e180]: r
+              - generic [ref=e181]: e
+              - generic [ref=e182]: a
+              - generic [ref=e183]: t
+              - generic [ref=e184]: i
+              - generic [ref=e185]: "n"
+              - generic [ref=e186]: g
+            - generic [aria-hidden] [ref=e187]:
+              - generic [ref=e188]: i
+              - generic [ref=e189]: m
+              - generic [ref=e190]: p
+              - generic [ref=e191]: a
+              - generic [ref=e192]: c
+              - generic [ref=e193]: t
+          - paragraph [ref=e194]: "At EcommerceSteem, our mission is simple yet powerful: to empower businesses with end-to-end digital solutions that deliver measurable growth. We combine creativity, technology, and strategy to help our clients achieve their goals, enhance their brand presence, and maximize ROI."
+        - generic [ref=e195]:
+          - article [ref=e196]:
+            - img "EcommerceSteem team reviewing performance dashboards" [ref=e197]
+            - generic [ref=e198]: EcommerceSteem
+            - generic [ref=e204]:
+              - generic [ref=e205]: 500+
+              - paragraph [ref=e206]: brands trust us with their Amazon growth.
+          - article [ref=e207]:
+            - paragraph [ref=e208]: Client rating
+            - generic [ref=e209]: 5.0★
+            - figure "— Bill Parsons" [ref=e210]:
+              - generic [aria-hidden] [ref=e211]:
+                - generic [ref=e212]: BI
+                - generic [ref=e213]: AE
+                - generic [ref=e214]: MD
+                - generic [ref=e215]: MS
+              - blockquote [ref=e216]: “The personal attention, proactive communication, and focus on measurable results truly make EcommerceSteem unique.”
+          - generic [ref=e219]:
+            - article [ref=e220]:
+              - paragraph [ref=e221]: Projects delivered
+              - generic [ref=e222]: 1000+
+              - paragraph [ref=e223]: Launches, audits and campaigns shipped end to end.
+            - article [ref=e224]:
+              - generic [ref=e225]: Countries served
+              - generic [ref=e226]: 70+
+      - region [ref=e227]:
+        - generic [ref=e228]:
+          - heading "What we stand for" [level=2] [ref=e229]:
+            - generic [aria-hidden] [ref=e230]:
+              - generic [ref=e231]: W
+              - generic [ref=e232]: h
+              - generic [ref=e233]: a
+              - generic [ref=e234]: t
+            - generic [aria-hidden] [ref=e235]:
+              - generic [ref=e236]: w
+              - generic [ref=e237]: e
+            - generic [aria-hidden] [ref=e238]:
+              - generic [ref=e239]: s
+              - generic [ref=e240]: t
+              - generic [ref=e241]: a
+              - generic [ref=e242]: "n"
+              - generic [ref=e243]: d
+            - generic [aria-hidden] [ref=e244]:
+              - generic [ref=e245]: f
+              - generic [ref=e246]: o
+              - generic [ref=e247]: r
+          - list [ref=e248]:
+            - listitem [ref=e249]:
+              - article [ref=e251]:
+                - generic [aria-hidden] [ref=e257]: "01"
+                - heading "Integrity" [level=3] [ref=e258]
+                - paragraph [ref=e259]: Honesty and transparency in everything we do
+            - listitem [ref=e260]:
+              - article [ref=e262]:
+                - generic [aria-hidden] [ref=e268]: "02"
+                - heading "Innovation" [level=3] [ref=e269]
+                - paragraph [ref=e270]: Continuously pushing creative and technological boundaries
+            - listitem [ref=e271]:
+              - article [ref=e273]:
+                - generic [aria-hidden] [ref=e279]: "03"
+                - heading "Excellence" [level=3] [ref=e280]
+                - paragraph [ref=e281]: Delivering premium-quality results every time
+            - listitem [ref=e282]:
+              - article [ref=e284]:
+                - generic [aria-hidden] [ref=e290]: "04"
+                - heading "Client Success" [level=3] [ref=e291]
+                - paragraph [ref=e292]: Your growth is our priority
+            - listitem [ref=e293]:
+              - article [ref=e295]:
+                - generic [aria-hidden] [ref=e302]: "05"
+                - heading "Collaboration" [level=3] [ref=e303]
+                - paragraph [ref=e304]: Working closely with clients to achieve shared goals
+      - region [ref=e305]:
+        - generic [ref=e306]:
+          - heading "Where we work" [level=2] [ref=e307]:
+            - generic [aria-hidden] [ref=e308]:
+              - generic [ref=e309]: W
+              - generic [ref=e310]: h
+              - generic [ref=e311]: e
+              - generic [ref=e312]: r
+              - generic [ref=e313]: e
+            - generic [aria-hidden] [ref=e314]:
+              - generic [ref=e315]: w
+              - generic [ref=e316]: e
+            - generic [aria-hidden] [ref=e317]:
+              - generic [ref=e318]: w
+              - generic [ref=e319]: o
+              - generic [ref=e320]: r
+              - generic [ref=e321]: k
+          - paragraph [ref=e322]: Three hubs across three continents, one team running your growth around the clock.
+          - generic [aria-hidden] [ref=e323]:
+            - generic:
+              - generic: USA
+              - generic: ALB
+              - generic: PAK
+          - list [ref=e326]:
+            - listitem [ref=e327]:
+              - article [ref=e329]:
+                - paragraph [ref=e330]: Dover
+                - heading "United States" [level=3] [ref=e332]
+                - generic [ref=e333]: 8 The Green STE A, Dover, DE 19901
+                - paragraph [ref=e334]:
+                  - link "+1 (307) 243-8623" [ref=e335] [cursor=pointer]:
+                    - /url: tel:+13072438623
+            - listitem [ref=e336]:
+              - article [ref=e338]:
+                - paragraph [ref=e339]: Tiranë
+                - heading "Albania" [level=3] [ref=e341]
+                - generic [ref=e342]: Uleza street, Tiranë 1001
+                - paragraph [ref=e343]:
+                  - link "+355 69 447 3606" [ref=e344] [cursor=pointer]:
+                    - /url: tel:+355694473606
+            - listitem [ref=e345]:
+              - article [ref=e347]:
+                - paragraph [ref=e348]: Lahore
+                - heading "Pakistan" [level=3] [ref=e350]
+                - generic [ref=e351]: Lahore, Punjab 54000
+                - paragraph [ref=e352]:
+                  - link "+92 322 3676969" [ref=e353] [cursor=pointer]:
+                    - /url: tel:+923223676969
+          - paragraph [ref=e354]: EcommerceSteem is part of Dev Steem LTD, 82a James Carter Road, IP28 7DE, United Kingdom.
+      - region "Brands we've grown" [ref=e355]:
+        - generic [ref=e357]:
+          - img "Bluestem" [ref=e359]
+          - img "Huskey Parts" [ref=e361]
+          - img "Nfinity" [ref=e363]
+          - img "Revival" [ref=e365]
+          - img "Amrita" [ref=e367]
+          - img "HulkFit" [ref=e369]
+          - img "SinkLiners" [ref=e371]
+          - img "Daytona" [ref=e373]
+      - region "What clients say" [ref=e414]:
+        - heading "What clients say" [level=2]:
+          - generic: What clients
+          - generic: say
+        - region "Client testimonials" [ref=e415]:
+          - list [ref=e416]:
+            - listitem [ref=e417]:
+              - figure "Ballal Iftikhar · Upwork · UAE, Jul 25, 2025" [ref=e418]:
+                - paragraph [ref=e419]: 5 out of 5 stars
+                - blockquote [ref=e420]: Delivered solid work throughout the contract. Communication was clear, deadlines were respected, and the overall quality of the output was consistently good.
+            - listitem [ref=e422]:
+              - figure "Amine El Aini · Upwork · Germany, Sep 15, 2018" [ref=e423]:
+                - paragraph [ref=e424]: 5 out of 5 stars
+                - blockquote [ref=e425]: Quickly understood our project vision and delivered high-quality designs.
+            - listitem [ref=e427]:
+              - figure "Mirko Donie · Upwork · United States, Feb 14, 2023" [ref=e428]:
+                - paragraph [ref=e429]: 5 out of 5 stars
+                - blockquote [ref=e430]: Excellent work with a very quick turnaround. Very good communication. Highly commended!
+            - listitem [ref=e432]:
+              - figure "Jesse VanKempen · Upwork · United States, Aug 21, 2021" [ref=e433]:
+                - paragraph [ref=e434]: 5 out of 5 stars
+                - blockquote [ref=e435]: Another great project done, works well with others, has lots of resources.
+            - listitem [ref=e437]:
+              - figure "Imarkets Global · Upwork · United States, Aug 13, 2025" [ref=e438]:
+                - paragraph [ref=e439]: 5 out of 5 stars
+                - blockquote [ref=e440]: Great work, fair, works around the clock with many resources. Thank you.
+            - listitem [ref=e442]:
+              - figure "Mitra Soltani · Upwork · United States, Sep 10, 2024" [ref=e443]:
+                - paragraph [ref=e444]: 5 out of 5 stars
+                - blockquote [ref=e445]: Great marketers, responsible and easy to work with. Thank you, looking forward to working with you more.
+            - listitem [ref=e447]:
+              - figure "Bill Parsons · Clutch · United States, 2024" [ref=e448]:
+                - paragraph [ref=e449]: 5 out of 5 stars
+                - blockquote [ref=e450]: The personal attention, proactive communication, and focus on measurable results truly make EcommerceSteem unique.
+          - paragraph [ref=e452]
+          - figure [ref=e453]:
+            - generic [ref=e454]: 5 out of 5 stars
+            - blockquote [ref=e466]:
+              - paragraph [ref=e467]: Delivered solid work throughout the contract. Communication was clear, deadlines were respected, and the overall quality of the output was consistently good.
+            - generic [ref=e468]:
+              - generic [ref=e469]: Ballal Iftikhar
+              - generic [ref=e470]: Upwork · UAE, Jul 25, 2025
+          - figure [ref=e471]:
+            - generic [ref=e472]: 5 out of 5 stars
+            - blockquote [ref=e484]:
+              - paragraph [ref=e485]: Quickly understood our project vision and delivered high-quality designs.
+            - generic [ref=e486]:
+              - generic [ref=e487]: Amine El Aini
+              - generic [ref=e488]: Upwork · Germany, Sep 15, 2018
+          - figure [ref=e489]:
+            - generic [ref=e490]: 5 out of 5 stars
+            - blockquote [ref=e502]:
+              - paragraph [ref=e503]: Excellent work with a very quick turnaround. Very good communication. Highly commended!
+            - generic [ref=e504]:
+              - generic [ref=e505]: Mirko Donie
+              - generic [ref=e506]: Upwork · United States, Feb 14, 2023
+          - figure [ref=e507]:
+            - generic [ref=e508]: 5 out of 5 stars
+            - blockquote [ref=e520]:
+              - paragraph [ref=e521]: Another great project done, works well with others, has lots of resources.
+            - generic [ref=e522]:
+              - generic [ref=e523]: Jesse VanKempen
+              - generic [ref=e524]: Upwork · United States, Aug 21, 2021
+          - figure [ref=e525]:
+            - generic [ref=e526]: 5 out of 5 stars
+            - blockquote [ref=e538]:
+              - paragraph [ref=e539]: Great work, fair, works around the clock with many resources. Thank you.
+            - generic [ref=e540]:
+              - generic [ref=e541]: Imarkets Global
+              - generic [ref=e542]: Upwork · United States, Aug 13, 2025
+          - figure [ref=e543]:
+            - generic [ref=e544]: 5 out of 5 stars
+            - blockquote [ref=e556]:
+              - paragraph [ref=e557]: Great marketers, responsible and easy to work with. Thank you, looking forward to working with you more.
+            - generic [ref=e558]:
+              - generic [ref=e559]: Mitra Soltani
+              - generic [ref=e560]: Upwork · United States, Sep 10, 2024
+          - figure [ref=e561]:
+            - generic [ref=e562]: 5 out of 5 stars
+            - blockquote [ref=e574]:
+              - paragraph [ref=e575]: The personal attention, proactive communication, and focus on measurable results truly make EcommerceSteem unique.
+            - generic [ref=e576]:
+              - generic [ref=e577]: Bill Parsons
+              - generic [ref=e578]: Clutch · United States, 2024
+          - figure [ref=e579]:
+            - generic [ref=e580]: 5 out of 5 stars
+            - blockquote [ref=e592]:
+              - paragraph [ref=e593]: Delivered solid work throughout the contract. Communication was clear, deadlines were respected, and the overall quality of the output was consistently good.
+            - generic [ref=e594]:
+              - generic [ref=e595]: Ballal Iftikhar
+              - generic [ref=e596]: Upwork · UAE, Jul 25, 2025
+          - figure [ref=e597]:
+            - generic [ref=e598]: 5 out of 5 stars
+            - blockquote [ref=e610]:
+              - paragraph [ref=e611]: Quickly understood our project vision and delivered high-quality designs.
+            - generic [ref=e612]:
+              - generic [ref=e613]: Amine El Aini
+              - generic [ref=e614]: Upwork · Germany, Sep 15, 2018
+          - figure [ref=e615]:
+            - generic [ref=e616]: 5 out of 5 stars
+            - blockquote [ref=e628]:
+              - paragraph [ref=e629]: Excellent work with a very quick turnaround. Very good communication. Highly commended!
+            - generic [ref=e630]:
+              - generic [ref=e631]: Mirko Donie
+              - generic [ref=e632]: Upwork · United States, Feb 14, 2023
+          - figure [ref=e633]:
+            - generic [ref=e634]: 5 out of 5 stars
+            - blockquote [ref=e646]:
+              - paragraph [ref=e647]: Another great project done, works well with others, has lots of resources.
+            - generic [ref=e648]:
+              - generic [ref=e649]: Jesse VanKempen
+              - generic [ref=e650]: Upwork · United States, Aug 21, 2021
+          - figure [ref=e651]:
+            - generic [ref=e652]: 5 out of 5 stars
+            - blockquote [ref=e664]:
+              - paragraph [ref=e665]: Great work, fair, works around the clock with many resources. Thank you.
+            - generic [ref=e666]:
+              - generic [ref=e667]: Imarkets Global
+              - generic [ref=e668]: Upwork · United States, Aug 13, 2025
+          - figure [ref=e669]:
+            - generic [ref=e670]: 5 out of 5 stars
+            - blockquote [ref=e682]:
+              - paragraph [ref=e683]: Great marketers, responsible and easy to work with. Thank you, looking forward to working with you more.
+            - generic [ref=e684]:
+              - generic [ref=e685]: Mitra Soltani
+              - generic [ref=e686]: Upwork · United States, Sep 10, 2024
+          - figure [ref=e687]:
+            - generic [ref=e688]: 5 out of 5 stars
+            - blockquote [ref=e700]:
+              - paragraph [ref=e701]: The personal attention, proactive communication, and focus on measurable results truly make EcommerceSteem unique.
+            - generic [ref=e702]:
+              - generic [ref=e703]: Bill Parsons
+              - generic [ref=e704]: Clutch · United States, 2024
+          - figure [ref=e705]:
+            - generic [ref=e706]: 5 out of 5 stars
+            - blockquote [ref=e718]:
+              - paragraph [ref=e719]: Delivered solid work throughout the contract. Communication was clear, deadlines were respected, and the overall quality of the output was consistently good.
+            - generic [ref=e720]:
+              - generic [ref=e721]: Ballal Iftikhar
+              - generic [ref=e722]: Upwork · UAE, Jul 25, 2025
+          - figure [ref=e723]:
+            - generic [ref=e724]: 5 out of 5 stars
+            - blockquote [ref=e736]:
+              - paragraph [ref=e737]: Quickly understood our project vision and delivered high-quality designs.
+            - generic [ref=e738]:
+              - generic [ref=e739]: Amine El Aini
+              - generic [ref=e740]: Upwork · Germany, Sep 15, 2018
+          - figure [ref=e741]:
+            - generic [ref=e742]: 5 out of 5 stars
+            - blockquote [ref=e754]:
+              - paragraph [ref=e755]: Excellent work with a very quick turnaround. Very good communication. Highly commended!
+            - generic [ref=e756]:
+              - generic [ref=e757]: Mirko Donie
+              - generic [ref=e758]: Upwork · United States, Feb 14, 2023
+          - figure [ref=e759]:
+            - generic [ref=e760]: 5 out of 5 stars
+            - blockquote [ref=e772]:
+              - paragraph [ref=e773]: Another great project done, works well with others, has lots of resources.
+            - generic [ref=e774]:
+              - generic [ref=e775]: Jesse VanKempen
+              - generic [ref=e776]: Upwork · United States, Aug 21, 2021
+          - figure [ref=e777]:
+            - generic [ref=e778]: 5 out of 5 stars
+            - blockquote [ref=e790]:
+              - paragraph [ref=e791]: Great work, fair, works around the clock with many resources. Thank you.
+            - generic [ref=e792]:
+              - generic [ref=e793]: Imarkets Global
+              - generic [ref=e794]: Upwork · United States, Aug 13, 2025
+          - figure [ref=e795]:
+            - generic [ref=e796]: 5 out of 5 stars
+            - blockquote [ref=e808]:
+              - paragraph [ref=e809]: Great marketers, responsible and easy to work with. Thank you, looking forward to working with you more.
+            - generic [ref=e810]:
+              - generic [ref=e811]: Mitra Soltani
+              - generic [ref=e812]: Upwork · United States, Sep 10, 2024
+          - figure [ref=e813]:
+            - generic [ref=e814]: 5 out of 5 stars
+            - blockquote [ref=e826]:
+              - paragraph [ref=e827]: The personal attention, proactive communication, and focus on measurable results truly make EcommerceSteem unique.
+            - generic [ref=e828]:
+              - generic [ref=e829]: Bill Parsons
+              - generic [ref=e830]: Clutch · United States, 2024
+        - generic:
+          - generic: Upwork · Clutch
+          - generic:
+            - generic [aria-hidden]:
+              - generic: "01"
+              - generic: "07"
+            - button "Pause testimonials" [ref=e831]
+          - generic: 7 verified reviews · Upwork & Clutch
+        - paragraph:
+          - generic: "5.0"
+          - generic: Rated
+      - region [ref=e834]:
+        - generic [ref=e836]:
+          - heading "Let's grow your brand" [level=2] [ref=e837]
+          - paragraph [ref=e838]: Book a free audit and we'll show you where your next stage of growth is hiding.
+          - generic [ref=e839]:
+            - link "Book a free audit" [ref=e840] [cursor=pointer]:
+              - /url: /contact
+            - link "Explore services" [ref=e848] [cursor=pointer]:
+              - /url: /services
+    - contentinfo [ref=e849]:
+      - generic [ref=e850]:
+        - generic [ref=e852]:
+          - generic [ref=e853]:
+            - paragraph [ref=e854]: Build. Grow. Scale.
+            - heading "Ready to grow your brand on Amazon?" [level=2] [ref=e855]
+          - generic [ref=e856]:
+            - link "Start a project" [ref=e857] [cursor=pointer]:
+              - /url: /contact
+            - link "Client portal" [ref=e861] [cursor=pointer]:
+              - /url: https://portal.ecommercesteem.com/
+        - generic [ref=e862]:
+          - generic [ref=e863]:
+            - link "EcommerceSteem home" [ref=e864] [cursor=pointer]:
+              - /url: /
+              - img "EcommerceSteem" [ref=e865]
+            - paragraph [ref=e866]: E-commerce growth for brands on Amazon.
+            - link "EcommerceSteem on LinkedIn" [ref=e867] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/ecommercesteem-ltd
+          - generic [ref=e870]:
+            - heading "Services" [level=2] [ref=e871]
+            - list [ref=e872]:
+              - listitem [ref=e873]:
+                - link "Amazon Account Management" [ref=e874] [cursor=pointer]:
+                  - /url: /services/amazon-account-management
+              - listitem [ref=e875]:
+                - link "Amazon PPC Management" [ref=e876] [cursor=pointer]:
+                  - /url: /services/amazon-ppc
+              - listitem [ref=e877]:
+                - link "Amazon Listings & A+ Content" [ref=e878] [cursor=pointer]:
+                  - /url: /services/amazon-listings-a-plus
+              - listitem [ref=e879]:
+                - link "Email Marketing" [ref=e880] [cursor=pointer]:
+                  - /url: /services/email-marketing
+              - listitem [ref=e881]:
+                - link "SEO Optimization" [ref=e882] [cursor=pointer]:
+                  - /url: /services/seo
+          - generic [ref=e883]:
+            - heading "Company" [level=2] [ref=e884]
+            - list [ref=e885]:
+              - listitem [ref=e886]:
+                - link "About" [ref=e887] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e888]:
+                - link "Work" [ref=e889] [cursor=pointer]:
+                  - /url: /work
+              - listitem [ref=e890]:
+                - link "Careers" [ref=e891] [cursor=pointer]:
+                  - /url: /careers
+              - listitem [ref=e892]:
+                - link "Contact" [ref=e893] [cursor=pointer]:
+                  - /url: /contact
+              - listitem [ref=e894]:
+                - link "Privacy" [ref=e895] [cursor=pointer]:
+                  - /url: /privacy
+          - generic [ref=e896]:
+            - heading "Contact" [level=2] [ref=e897]
+            - list [ref=e898]:
+              - listitem [ref=e899]:
+                - link "info@ecommercesteem.com" [ref=e900] [cursor=pointer]:
+                  - /url: mailto:info@ecommercesteem.com
+              - listitem [ref=e904]:
+                - link "+1 (307) 243-8623" [ref=e905] [cursor=pointer]:
+                  - /url: tel:+13072438623
+              - listitem [ref=e908]: Mon–Fri, 9 AM–6 PM EST
+          - generic [ref=e909]:
+            - heading "Offices" [level=2] [ref=e910]
+            - list [ref=e911]:
+              - listitem [ref=e912]:
+                - generic [ref=e913]: United States
+                - generic [ref=e914]: 8 The Green STE A, Dover, DE 19901
+                - generic [ref=e915]: +1 (307) 243-8623
+              - listitem [ref=e916]:
+                - generic [ref=e917]: Albania
+                - generic [ref=e918]: Uleza street, Tiranë 1001
+                - generic [ref=e919]: +355 69 447 3606
+              - listitem [ref=e920]:
+                - generic [ref=e921]: Pakistan
+                - generic [ref=e922]: Lahore, Punjab 54000
+                - generic [ref=e923]: +92 322 3676969
+        - generic [ref=e924]:
+          - paragraph [ref=e925]: © 2026 EcommerceSteem · A Dev Steem LTD company, 82a James Carter Road, IP28 7DE, United Kingdom
+          - paragraph [ref=e926]: EcommerceSteem is an independent service provider and is not affiliated with or endorsed by Amazon. We access Amazon seller data solely on behalf of individual sellers with their explicit consent, for the purpose of providing account management services. We do not aggregate, combine, or share data across multiple seller accounts.
+  - button "Open Next.js Dev Tools" [ref=e932] [cursor=pointer]

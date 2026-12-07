@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // Drop the `X-Powered-By: Next.js` response header.
   poweredByHeader: false,
 
+  // Let phones on the LAN load dev assets/HMR (Next blocks non-localhost origins in dev).
+  allowedDevOrigins: ["192.168.1.*"],
+
   // Legacy route redirects (permanent).
   async redirects() {
     return redirects;

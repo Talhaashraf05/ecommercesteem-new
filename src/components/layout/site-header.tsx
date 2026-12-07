@@ -18,7 +18,7 @@ export const SiteHeader = () => (
       <Logo />
       <nav
         aria-label="Primary"
-        className="hidden items-center gap-1 rounded-full p-1.5 lg:flex"
+        className="hidden items-center gap-0.5 rounded-full p-1 lg:flex"
       >
         <ServicesMenu groups={serviceNav} />
         <NavLink href="/work">Work</NavLink>
@@ -32,10 +32,7 @@ export const SiteHeader = () => (
         </a>
       </nav>
       <div className="flex items-center gap-3 justify-self-end">
-        <ButtonLink
-          href="/contact"
-          className="shadow-[0_0_1.5rem_color-mix(in_srgb,var(--brand)_45%,transparent)] ring-1 ring-inset ring-white/20 max-sm:hidden"
-        >
+        <ButtonLink href="/contact" className="px-4! max-sm:hidden">
           Book a free audit
         </ButtonLink>
         <MobileMenu groups={serviceNav} portal={site.portal} />

@@ -11,4 +11,6 @@ export const redirects = [
   { source: "/services/meta-ads", destination: "/services" },
   { source: "/services/google-ads", destination: "/services" },
   { source: "/services/web-development", destination: "/services" },
+  { source: "/services/seo", destination: "/services" },
+  { source: "/services/email-marketing", destination: "/services" },
 ].map((r) => ({ ...r, permanent: true as const }));

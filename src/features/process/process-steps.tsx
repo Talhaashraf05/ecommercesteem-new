@@ -1,6 +1,9 @@
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { Container } from "@/components/ui/container";
+import { RevealGrid } from "@/components/ui/reveal-grid";
 import type { ProcessStep } from "@/content/schemas";
+
+import { ProcessCard } from "./process-card";
 
 export const ProcessSteps = ({ steps }: { steps: ProcessStep[] }) => (
   <Container>
@@ -10,14 +13,10 @@ export const ProcessSteps = ({ steps }: { steps: ProcessStep[] }) => (
     <p className="mt-6 max-w-lead text-lead text-muted">
       A hands-off approach: we audit, plan, create and manage — you watch the numbers.
     </p>
-    <ol className="mt-16 grid border-y border-line md:grid-cols-5 md:divide-x md:divide-line max-md:divide-y max-md:divide-line">
-      {steps.map((s) => (
-        <li key={s.number} className="p-8">
-          <span className="font-display text-stat text-brand">{s.number}</span>
-          <h3 className="mt-4 font-display text-h3 text-fg">{s.title}</h3>
-          <p className="mt-3 text-muted">{s.description}</p>
-        </li>
+    <RevealGrid as="ol" itemAs="li" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {steps.map((s, i) => (
+        <ProcessCard key={s.number} step={s} index={i} total={steps.length} />
       ))}
-    </ol>
+    </RevealGrid>
   </Container>
 );

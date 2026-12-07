@@ -14,8 +14,8 @@ import type { ServiceNavGroup } from "./service-nav";
 export const ServicesMenu = ({ groups }: { groups: ServiceNavGroup[] }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const pointerType = useRef("");
+  const triggerRef = useRef<HTMLAnchorElement>(null);
+  const skipFocusOpen = useRef(false);
   const pathname = usePathname();
   // Declarative: re-targeted by `open`, never self-running. Reduced motion is
   // handled globally (ReducedMotion skips every spring).
@@ -30,6 +30,7 @@ export const ServicesMenu = ({ groups }: { groups: ServiceNavGroup[] }) => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
+      skipFocusOpen.current = true; // returning focus must not reopen the panel
       triggerRef.current?.focus();
     };
     const onClick = (e: MouseEvent) => {
@@ -54,26 +55,22 @@ export const ServicesMenu = ({ groups }: { groups: ServiceNavGroup[] }) => {
         if (next && !e.currentTarget.contains(next)) setOpen(false);
       }}
     >
-      <button
+      {/* Click goes to /services; mouse hover or keyboard focus opens the panel. */}
+      <Link
         ref={triggerRef}
-        type="button"
+        href="/services"
         aria-expanded={open}
         aria-controls="services-panel"
-        onPointerDown={(e) => {
-          pointerType.current = e.pointerType;
-        }}
-        onClick={() => {
-          // Mouse hover already opened the panel; a click must not toggle it shut.
-          const mouse = pointerType.current === "mouse";
-          pointerType.current = "";
-          setOpen((o) => (mouse ? true : !o));
+        onFocus={() => {
+          if (skipFocusOpen.current) skipFocusOpen.current = false;
+          else setOpen(true);
         }}
         // The panel is positioned against the header container, so while open an
         // invisible strip under the trigger bridges the gap down to the panel.
-        className={`${NAV_LINK} cursor-pointer ${isActive(pathname, "/services") ? NAV_ACTIVE : ""} ${open ? "text-fg before:absolute before:inset-x-0 before:top-full before:h-10" : ""}`}
+        className={`${NAV_LINK} ${isActive(pathname, "/services") ? NAV_ACTIVE : ""} ${open ? "text-fg before:absolute before:inset-x-0 before:top-full before:h-10" : ""}`}
       >
         Services
-      </button>
+      </Link>
       <div
         id="services-panel"
         inert={!open}
@@ -81,15 +78,24 @@ export const ServicesMenu = ({ groups }: { groups: ServiceNavGroup[] }) => {
         onClick={(e) => {
           if ((e.target as Element).closest("a")) setOpen(false);
         }}
-        className="absolute inset-x-0 top-full mx-auto w-[min(56rem,calc(100%-2*var(--spacing-gutter)))] pt-3"
+        style={{
+          // Width tracks the number of visible groups (~20rem each) plus the
+          // 20rem audit card, so the panel stays tight instead of stretching.
+          width: `min(${20 * groups.length + 22}rem, calc(100% - 2 * var(--spacing-gutter)))`,
+        }}
+        className="absolute inset-x-0 top-full mx-auto pt-1"
       >
         <animated.div
           style={{
             opacity: spring.opacity,
             transform: spring.y.to((v) => `translateY(${v}px)`),
             visibility: spring.opacity.to((o) => (o > 0 ? "visible" : "hidden")),
+            // One flex column per visible group, then a roomy audit card pinned
+            // to the right — wide enough to keep its copy short, so the panel
+            // stays compact whether one or many groups show.
+            gridTemplateColumns: `repeat(${groups.length}, minmax(0,1fr)) 20rem`,
           }}
-          className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_16rem] gap-2 rounded-3xl border border-line bg-surface/95 p-3 shadow-card backdrop-blur-xl"
+          className="grid gap-2 rounded-3xl border border-line bg-surface/95 p-3 shadow-card backdrop-blur-xl"
         >
           {groups.map((g) => (
             <div key={g.id} className="min-w-0">

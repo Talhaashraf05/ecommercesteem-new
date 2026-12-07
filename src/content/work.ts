@@ -3,7 +3,7 @@ export const workPage = {
   hero: {
     eyebrow: "Work",
     title: "Brands we've grown",
-    lead: "Selected case studies across Amazon and retention, with the numbers behind each one.",
+    lead: "Selected Amazon case studies, with the numbers behind each one.",
     primary: { label: "Book a free audit", href: "/contact" },
     secondary: { label: "See all work", href: "#index" },
     /** `stats` entries shown under the hero, looked up by id. */
@@ -11,7 +11,7 @@ export const workPage = {
   },
   featured: {
     /** Case study given the editorial spotlight above the index. */
-    slug: "huskey-parts",
+    slug: "sturdy-essentials",
     eyebrow: "Featured",
     challengeLabel: "The challenge",
     metricsLabel: "Key results",
@@ -38,13 +38,25 @@ export const workPage = {
 /** Labels for /work/[slug]. Figures and story text come from each `caseStudies` entry (unverified). */
 export const caseStudyPage = {
   metricsHeading: "Results",
+  headlineLabel: "Headline result",
+  overview: {
+    heading: "About the brand",
+    marketplace: "Marketplace",
+    period: "Engagement",
+    category: "Category",
+    goal: "Client goal",
+  },
+  sections: { takeaway: "Key takeaway", openImage: "Open full size" },
   story: {
     challenge: "The challenge",
     approach: "What we did",
     outcome: "The outcome",
   },
-  /** Accessible name of the story section; `{client}` is the case study's client. */
-  storyLabel: "{client} story",
+  /** Heading of the overview grid (brand, challenge, approach, outcome). */
+  glance: "At a glance",
+  /** Heading over the deep-dive sections, and the label of their contents rail. */
+  breakdown: "The full breakdown",
+  toc: "In this case study",
   services: "Services used",
   next: "Next case study",
   cta: {

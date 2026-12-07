@@ -1,9 +1,8 @@
 // 📖 Docs: obsidian/frontend/components/ui.md
 import { AnimatedGradientBorder } from "./animated-gradient-border";
-import { LayersIcon } from "./icons";
 
 /**
- * Frosted pill label with the layers glyph and an animated shimmer ring —
+ * Frosted pill label with an animated shimmer ring —
  * the `.top-label` element from style.css.
  */
 export interface EyebrowProps {
@@ -12,11 +11,11 @@ export interface EyebrowProps {
 }
 
 const SHIMMER_RING =
-  "linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08))";
+  "linear-gradient(90deg, color-mix(in srgb, var(--brand) 15%, transparent), color-mix(in srgb, var(--brand-glow) 70%, transparent), color-mix(in srgb, var(--brand) 15%, transparent))";
 
 export const Eyebrow = ({ children, className }: EyebrowProps) => (
   <span
-    className={`relative inline-flex items-center gap-2 rounded-full bg-surface-glass px-5 py-2.5 text-eyebrow font-medium text-fg shadow-card backdrop-blur-md${
+    className={`relative inline-flex h-10 items-center rounded-full bg-surface-glass px-5 text-eyebrow font-medium text-fg shadow-card backdrop-blur-md${
       className ? ` ${className}` : ""
     }`}
   >
@@ -25,7 +24,6 @@ export const Eyebrow = ({ children, className }: EyebrowProps) => (
       durationMs={3000}
       className="rounded-full"
     />
-    <LayersIcon className="relative size-3.5 shrink-0" />
     <span className="relative">{children}</span>
   </span>
 );

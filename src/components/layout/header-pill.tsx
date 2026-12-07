@@ -13,6 +13,7 @@ import { subscribeToTicker } from "@/lib/animation/ticker";
 const RANGE = 140; // px of scroll for the full morph
 const FOLLOW = 0.14; // per-frame low-pass toward the scroll target (soft glide)
 const SPILL = 20; // px the expanded pill extends past the logo / button
+const PAD_Y = 10; // px of capsule above / below the tallest item once expanded
 
 interface Box {
   w0: number;
@@ -38,7 +39,10 @@ export const HeaderPill = () => {
       const cs = getComputedStyle(row);
       const inner = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const w1 = Math.min(row.clientWidth, inner + SPILL * 2);
-      const h1 = Math.round(row.clientHeight * 0.85);
+      // Hug the tallest visible item (nav capsule / button / menu toggle) instead of the full row.
+      const items = [nav, ...row.querySelectorAll<HTMLElement>(":scope > div > a, :scope > div > button")];
+      const tallest = Math.max(0, ...items.map((el) => el?.offsetHeight ?? 0));
+      const h1 = tallest > 0 ? Math.min(row.clientHeight, tallest + PAD_Y * 2) : Math.round(row.clientHeight * 0.85);
       const w0 = nav?.offsetWidth ?? 0;
       const h0 = nav?.offsetHeight ?? 0;
       Object.assign(box, w0 > 0 ? { w0, h0, w1, h1, fade: false } : { w0: w1, h0: h1, w1, h1, fade: true });

@@ -34,7 +34,7 @@ function ScrollController() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = new Lenis({ lerp: 0.08, smoothWheel: !reduce });
+    const lenis = new Lenis({ lerp: 0.12, smoothWheel: !reduce });
     (window as typeof window & { lenis: Lenis }).lenis = lenis;
     setLenis(lenis);
 
@@ -72,17 +72,30 @@ function ScrollController() {
     }
   }, [lenis, hash]);
 
+  // Back/forward should keep the browser's restored position, not jump to top.
+  const isPopState = useRef(false);
   useEffect(() => {
-    if (savedPathname.current !== pathname) {
-      savedPathname.current = pathname;
-      if (pathname.includes("#")) {
-        const hash = pathname.split("#").pop();
-        if (hash) {
-          setHash(hash);
-        }
-      }
+    const onPop = () => {
+      isPopState.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    if (savedPathname.current === pathname) return;
+    const isFirst = savedPathname.current === "";
+    savedPathname.current = pathname;
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      setHash(hash);
+    } else if (!isFirst && !isPopState.current) {
+      // New page via link: start at the top (Lenis otherwise keeps the old offset).
+      if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+      else window.scrollTo(0, 0);
     }
-  }, [pathname, setHash]);
+    isPopState.current = false;
+  }, [pathname, lenis, setHash]);
 
   return null; // This component doesn't render anything visible
 }
