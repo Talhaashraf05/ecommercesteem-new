@@ -255,7 +255,7 @@ export const CaseSections = ({ sections, copy }: { sections: CaseSection[]; copy
           {s.kind === "gallery" && <Gallery s={s} openLabel={copy.openImage} />}
 
           {s.takeaway && (
-            <aside className="relative mt-5 flex gap-5 rounded-3xl border border-brand/40 bg-surface-card p-6 shadow-card md:items-center md:gap-6 md:p-7">
+            <aside className="relative mt-5 flex flex-col items-start gap-4 rounded-3xl border border-brand/40 bg-surface-card p-6 text-left shadow-card md:flex-row md:items-center md:gap-6 md:p-7">
               <span
                 aria-hidden="true"
                 className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-2xl border border-brand/30 bg-brand/10 text-brand-glow"
