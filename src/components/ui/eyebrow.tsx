@@ -11,7 +11,7 @@ export interface EyebrowProps {
 }
 
 const SHIMMER_RING =
-  "linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08))";
+  "linear-gradient(90deg, color-mix(in srgb, var(--brand) 15%, transparent), color-mix(in srgb, var(--brand-glow) 70%, transparent), color-mix(in srgb, var(--brand) 15%, transparent))";
 
 export const Eyebrow = ({ children, className }: EyebrowProps) => (
   <span
