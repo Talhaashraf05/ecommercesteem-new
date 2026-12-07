@@ -19,12 +19,15 @@ describe("seo", () => {
     expect(home.twitter?.title).toBe("EcommerceSteem | E-commerce Growth Agency for Amazon");
   });
   it("defaults OG and twitter image, allows override", () => {
+    const card = { width: 1200, height: 630 };
     const d = pageMetadata({ description: "d", path: "/x" });
-    expect(d.openGraph?.images).toEqual(["/opengraph-image"]);
-    expect(d.twitter?.images).toEqual(["/opengraph-image"]);
-    const o = pageMetadata({ description: "d", path: "/x", image: "/a.png" });
-    expect(o.openGraph?.images).toEqual(["/a.png"]);
-    expect(o.twitter?.images).toEqual(["/a.png"]);
+    const dImg = [{ url: "/opengraph-image", ...card, alt: "EcommerceSteem — Amazon growth, done right" }];
+    expect(d.openGraph?.images).toEqual(dImg);
+    expect(d.twitter?.images).toEqual(dImg);
+    const o = pageMetadata({ description: "d", path: "/x", image: "/a.png", imageAlt: "A" });
+    const oImg = [{ url: "/a.png", ...card, alt: "A" }];
+    expect(o.openGraph?.images).toEqual(oImg);
+    expect(o.twitter?.images).toEqual(oImg);
   });
   it("sitemap lists every static and dynamic page once", () => {
     const urls = sitemapEntries().map((e) => new URL(e.url).pathname);

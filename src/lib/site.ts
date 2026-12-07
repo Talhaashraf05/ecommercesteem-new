@@ -12,6 +12,7 @@ export const siteConfig = {
     "E-commerce growth agency. We run Amazon, email and SEO for online brands — as one growth engine.",
   url,
   ogImage: "/opengraph-image",
+  ogImageAlt: "EcommerceSteem — Amazon growth, done right",
   twitterHandle: "",
   author: "EcommerceSteem",
   themeColor: "#07070A",

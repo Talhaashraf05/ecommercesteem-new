@@ -11,7 +11,15 @@ export const generateStaticParams = () => services.map((s) => ({ slug: s.slug })
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = getService(slug);
-  return service ? pageMetadata({ title: service.name, description: service.summary, path: `/services/${slug}` }) : {};
+  if (!service) return {};
+  return pageMetadata({
+    title: service.name,
+    description: service.summary,
+    path: `/services/${slug}`,
+    // Per-service card rendered by ./opengraph-image.tsx
+    image: `/services/${slug}/opengraph-image/card`,
+    imageAlt: `${service.name} — EcommerceSteem`,
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
