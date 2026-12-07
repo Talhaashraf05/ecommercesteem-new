@@ -30,9 +30,12 @@ const quote = must(
   testimonials.find((t) => t.name === copy.stats.commitment.quoteAuthor),
   `testimonial "${copy.stats.commitment.quoteAuthor}"`,
 );
-const parentLine = copy.offices.parentLine
-  .replace("{name}", site.parentCompany.name)
-  .replace("{address}", site.parentCompany.address);
+const sisterTitle = copy.offices.sisterCompany.title.replace("{name}", site.parentCompany.name);
+const sisterBody = copy.offices.sisterCompany.body.replace("{name}", site.parentCompany.name);
+const sisterLocation = copy.offices.sisterCompany.locationLabel.replace(
+  "{address}",
+  site.parentCompany.address,
+);
 
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
@@ -116,7 +119,24 @@ export const AboutView = () => (
             </HoverRing>
           ))}
         </RevealGrid>
-        <p className="mt-10 text-muted">{parentLine}</p>
+        <div className="relative mt-10 overflow-hidden rounded-3xl border border-line bg-surface-raised p-8 md:p-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_18%,transparent),transparent_70%)] blur-2xl"
+          />
+          <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div className="max-w-title-sm">
+              <p className="text-kicker uppercase tracking-wider text-brand-glow">
+                {copy.offices.sisterCompany.eyebrow}
+              </p>
+              <h3 className="mt-2 font-display text-h3 font-semibold tracking-title text-fg">
+                {sisterTitle}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-muted">{sisterBody}</p>
+            </div>
+            <p className="shrink-0 text-xs text-muted md:text-right">{sisterLocation}</p>
+          </div>
+        </div>
       </Container>
     </Section>
 

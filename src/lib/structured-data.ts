@@ -17,7 +17,7 @@ export const organizationLd = () => ({
       sameAs: [site.linkedin],
       email: site.email,
       telephone: site.phone,
-      parentOrganization: { "@type": "Organization", name: site.parentCompany.name },
+      subOrganization: { "@type": "Organization", name: site.parentCompany.name },
     },
     {
       "@type": "ProfessionalService",
