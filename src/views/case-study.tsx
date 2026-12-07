@@ -4,12 +4,15 @@ import type { CaseStudy } from "@/content/schemas";
 import { Container } from "@/components/ui/container";
 import { CountUp } from "@/components/ui/count-up";
 import { Section } from "@/components/ui/section";
+import { CaseSections, caseSectionId } from "@/features/case-study/case-sections";
+import { CaseToc } from "@/features/case-study/case-toc";
 import { NextCase } from "@/features/case-study/next-case";
 import { ParallaxHero } from "@/features/case-study/parallax-hero";
-import { StoryScroll } from "@/features/case-study/story-scroll";
 import { CtaBand } from "@/features/cta/cta-band";
 
 const KICKER = "text-kicker uppercase tracking-widest text-brand-glow";
+const LABEL = "text-kicker font-medium uppercase tracking-widest text-brand-glow";
+const CARD = "rounded-3xl border border-line bg-surface";
 
 export const CaseStudyView = ({ study }: { study: CaseStudy }) => {
   const index = caseStudies.findIndex((c) => c.slug === study.slug);
@@ -22,6 +25,7 @@ export const CaseStudyView = ({ study }: { study: CaseStudy }) => {
         eyebrow={`${study.category} · ${study.year}`}
         title={study.client}
         metric={study.headlineMetric}
+        metricLabel={copy.headlineLabel}
       />
 
       <Section labelledBy="metrics-title" className="!pb-0 !pt-8 md:!pt-12">
@@ -42,21 +46,77 @@ export const CaseStudyView = ({ study }: { study: CaseStudy }) => {
         </Container>
       </Section>
 
-      <Section label={copy.storyLabel.replace("{client}", study.client)}>
+      <Section labelledBy="glance-title" className="!pb-0">
         <Container>
-          <StoryScroll
-            blocks={[
-              { label: copy.story.challenge, kind: "text", text: study.challenge },
-              { label: copy.story.approach, kind: "steps", steps: study.approach },
-              { label: copy.story.outcome, kind: "text", text: study.outcome },
-            ]}
-          />
+          <h2 id="glance-title" className={KICKER}>
+            {copy.glance}
+          </h2>
+          {/* Bento: brand + facts and the challenge on top; what we did and the outcome below. */}
+          <div className="mt-8 grid gap-4 lg:grid-cols-12">
+            <article className={`${CARD} p-7 md:p-9 lg:col-span-7`}>
+              <h3 className={LABEL}>{copy.overview.heading}</h3>
+              <p className="mt-4 text-lead text-fg">{study.brand}</p>
+              <dl className="mt-8 grid gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
+                {(
+                  [
+                    [copy.overview.marketplace, study.marketplace],
+                    [copy.overview.period, study.period],
+                    [copy.overview.category, study.category],
+                    [copy.overview.goal, study.goal],
+                  ] as const
+                ).map(([label, value]) => (
+                  <div key={label} className="flex flex-col gap-1.5">
+                    <dt className="text-kicker uppercase tracking-widest text-muted">{label}</dt>
+                    <dd className="text-fg">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+
+            <article className={`${CARD} p-7 md:p-9 lg:col-span-5`}>
+              <h3 className={LABEL}>{copy.story.challenge}</h3>
+              <p className="mt-4 font-display text-h3 font-medium leading-snug text-fg">{study.challenge}</p>
+            </article>
+
+            <article className={`${CARD} p-7 md:p-9 lg:col-span-7`}>
+              <h3 className={LABEL}>{copy.story.approach}</h3>
+              <ol className="mt-5 flex flex-col">
+                {study.approach.map((step, i) => (
+                  <li key={step} className="flex gap-4 border-t border-line py-4 first:border-t-0 first:pt-0 last:pb-0">
+                    <span aria-hidden="true" className="w-6 shrink-0 pt-0.5 text-sm font-semibold tabular-nums text-brand-glow">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-fg">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </article>
+
+            <article className="relative overflow-hidden rounded-3xl border border-line bg-surface-card p-7 shadow-card md:p-9 lg:col-span-5">
+              <h3 className={`relative ${LABEL} !text-success`}>{copy.story.outcome}</h3>
+              <p className="relative mt-4 font-display text-h3 font-medium leading-snug text-fg">{study.outcome}</p>
+            </article>
+          </div>
+        </Container>
+      </Section>
+
+      <Section labelledBy="breakdown-title">
+        <Container>
+          <h2 id="breakdown-title" className={KICKER}>
+            {copy.breakdown}
+          </h2>
+          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16">
+            <div className="hidden lg:block">
+              <CaseToc label={copy.toc} items={study.sections.map((s, i) => ({ id: caseSectionId(i), title: s.title }))} />
+            </div>
+            <CaseSections sections={study.sections} copy={copy.sections} />
+          </div>
         </Container>
       </Section>
 
       <Section labelledBy="services-title" className="!pt-0 !pb-16 md:!pb-20">
         <Container>
-          <div className="flex flex-col gap-6 border-t border-line pt-16 md:flex-row md:items-center md:justify-between md:pt-20">
+          <div className="flex flex-col gap-6 rounded-3xl border border-line bg-surface p-7 md:flex-row md:items-center md:justify-between md:p-9">
             <h2 id="services-title" className={KICKER}>
               {copy.services}
             </h2>

@@ -17,13 +17,15 @@ export interface ParallaxHeroProps {
   eyebrow: string;
   title: string;
   metric: { value: string; label: string };
+  /** Small label over the headline metric, e.g. "Headline result". */
+  metricLabel: string;
 }
 
 const MAX_SHIFT = 8; // % of the photo layer's height
 
 const clamp01 = (n: number) => Math.min(Math.max(n, 0), 1);
 
-export const ParallaxHero = ({ image, alt, eyebrow, title, metric }: ParallaxHeroProps) => {
+export const ParallaxHero = ({ image, alt, eyebrow, title, metric, metricLabel }: ParallaxHeroProps) => {
   const heroRef = useRef<HTMLElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
 
@@ -74,12 +76,17 @@ export const ParallaxHero = ({ image, alt, eyebrow, title, metric }: ParallaxHer
             <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className="mt-6 font-display text-display font-semibold leading-title tracking-title text-fg">{title}</h1>
           </div>
-          <p className="flex flex-col gap-2 border-l-2 border-brand pl-6">
-            <span className="font-display text-display-sm font-semibold leading-none tracking-title text-brand">
-              {metric.value}
-            </span>
-            <span className="text-lead text-fg">{metric.label}</span>
-          </p>
+          {/* Headline result: glass card; only the value is green. */}
+          <div className="relative max-w-lead overflow-hidden rounded-3xl border border-line bg-surface-card p-7 shadow-card backdrop-blur-md md:p-8">
+            <p className="relative flex items-center gap-2 text-kicker font-medium uppercase tracking-widest text-muted">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
+              {metricLabel}
+            </p>
+            <p className="relative mt-4 flex flex-col gap-3">
+              <span className="font-display text-display-sm font-semibold leading-none tracking-title text-success">{metric.value}</span>
+              <span className="text-lead text-fg">{metric.label}</span>
+            </p>
+          </div>
         </div>
         <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line-strong bg-surface shadow-card">
           <Image src={image} alt={alt} fill priority sizes="(min-width: 1024px) 58vw, 92vw" className="object-cover" />

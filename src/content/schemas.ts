@@ -112,6 +112,51 @@ export type PricingGroup = z.infer<typeof PricingGroupSchema>;
 
 export const MetricSchema = z.object({ value: z.string(), label: z.string() });
 
+/** One deep-dive block on a case-study page; `kind` picks the layout. */
+const caseSectionBase = { title: z.string(), intro: z.string().optional(), takeaway: z.string().optional() };
+const CompareSideSchema = z.object({
+  label: z.string(),
+  rows: z
+    .array(
+      z.object({
+        label: z.string(),
+        value: z.string(),
+        /** "+…" shows green, "−…" red, anything else (e.g. "2026 YTD") neutral. */
+        delta: z.string().optional(),
+      }),
+    )
+    .min(2),
+});
+export const CaseSectionSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("stats"), ...caseSectionBase, items: z.array(MetricSchema.extend({ note: z.string().optional() })).min(2).max(8) }),
+  z.object({
+    kind: z.literal("steps"),
+    ...caseSectionBase,
+    items: z.array(z.object({ title: z.string(), body: z.string(), metric: z.string().optional() })).min(2).max(8),
+  }),
+  z.object({
+    kind: z.literal("table"),
+    ...caseSectionBase,
+    columns: z.array(z.string()).min(2),
+    rows: z.array(z.array(z.string())).min(1),
+    total: z.array(z.string()).optional(),
+  }),
+  z.object({
+    kind: z.literal("bars"),
+    ...caseSectionBase,
+    /** Names what highlighted bars mean (e.g. "Managed by us"). */
+    legend: z.string().optional(),
+    items: z.array(z.object({ label: z.string(), value: z.number().nonnegative(), display: z.string(), highlight: z.boolean().optional() })).min(2),
+  }),
+  z.object({ kind: z.literal("compare"), ...caseSectionBase, before: CompareSideSchema, after: CompareSideSchema }),
+  z.object({
+    kind: z.literal("gallery"),
+    ...caseSectionBase,
+    images: z.array(z.object({ src: z.string().startsWith("/images/"), alt: z.string(), caption: z.string() })).min(1),
+  }),
+]);
+export type CaseSection = z.infer<typeof CaseSectionSchema>;
+
 export const CaseStudySchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   client: z.string(),
@@ -123,6 +168,13 @@ export const CaseStudySchema = z.object({
   challenge: z.string(),
   approach: z.array(z.string()).min(3).max(5),
   outcome: z.string(),
+  /** Overview block: who the brand is, plus quick facts. */
+  brand: z.string(),
+  marketplace: z.string(),
+  period: z.string(),
+  goal: z.string(),
+  /** Deep-dive blocks, in page order. */
+  sections: z.array(CaseSectionSchema).min(1),
   image: z.string().startsWith("/images/"),
   /** Vertical image used on the /work page (index preview, featured card); falls back to `image`. */
   workImage: z.string().startsWith("/images/").optional(),

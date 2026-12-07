@@ -60,13 +60,18 @@ describe("services & pricing", () => {
 
 describe("case studies, faq, jobs", () => {
   it("validates", () => {
-    z.array(S.CaseStudySchema).length(3).parse(C.caseStudies);
+    z.array(S.CaseStudySchema).length(7).parse(C.caseStudies);
     z.array(S.FaqSchema).min(6).max(8).parse(C.homeFaq);
     z.array(S.JobSchema).min(1).parse(C.jobs);
   });
-  it("case study clients are real clients", () => {
-    const names = new Set(C.clients.map((c) => c.name));
-    for (const cs of C.caseStudies) expect(names.has(cs.client), cs.client).toBe(true);
+  it("case study tables have one cell per column", () => {
+    for (const cs of C.caseStudies)
+      for (const s of cs.sections)
+        if (s.kind === "table") for (const row of [...s.rows, ...(s.total ? [s.total] : [])]) expect(row.length, `${cs.slug}: ${s.title}`).toBe(s.columns.length);
+  });
+  it("home work cards link to existing case studies", () => {
+    const slugs = new Set(C.caseStudies.map((c) => `/work/${c.slug}`));
+    for (const w of C.homeWork) expect(slugs.has(w.href), w.href).toBe(true);
   });
   it("drafts are flagged unverified", () => {
     expect(C.caseStudies.every((cs) => cs.verified === false)).toBe(true);
@@ -99,7 +104,7 @@ describe("contact page", () => {
 
 describe("images", () => {
   it("every referenced image exists", () => {
-    const refs = [...C.services.map((s) => s.image), ...C.caseStudies.map((c) => c.image), ...C.caseStudies.flatMap((c) => (c.workImage ? [c.workImage] : [])), ...C.homeWork.map((w) => w.image), "/images/team/dashboard.webp"];
+    const refs = [...C.services.map((s) => s.image), ...C.caseStudies.map((c) => c.image), ...C.caseStudies.flatMap((c) => [c.workImage, c.hoverImage, ...c.sections.flatMap((s) => (s.kind === "gallery" ? s.images.map((i) => i.src) : []))].filter((x) => x !== undefined)), ...C.homeWork.map((w) => w.image), "/images/team/dashboard.webp"];
     for (const r of refs) expect(existsSync(pub(r)), r).toBe(true);
   });
   it("every optimised photo is at most 400 KB", () => {

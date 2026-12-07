@@ -17,6 +17,9 @@
   --brand-strong: #c02a1f;
   --brand-strong-hover: #a8241a;
   --brand-glow: #ff5a3c;
+  /* Result green (forest green): positive ("+") deltas and headline wins.
+     4.58:1 on bg, so it passes AA at any size. Negative deltas use brand-glow. */
+  --success: #228b22;
 
   /* Glass surfaces used by GlassButton / Eyebrow / orbit cards. */
   --surface-glass: rgb(255 255 255 / 0.04);
@@ -40,6 +43,7 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-strong-hover: var(--brand-strong-hover);
   --color-brand-glow: var(--brand-glow);
+  --color-success: var(--success);
   --color-surface-glass: var(--surface-glass);
   --color-surface-glass-hover: var(--surface-glass-hover);
   --color-surface-card: var(--surface-card);
@@ -51,6 +55,8 @@
 
   --text-display: clamp(2.5rem, 5.4vw, 5rem);
   --text-display-sm: clamp(2rem, 4.2vw, 4rem);
+  /* Section titles inside long pages (case-study deep dive). */
+  --text-h2: clamp(1.75rem, 2.6vw, 2.375rem);
   --text-h3: clamp(1.375rem, 1.8vw, 1.75rem);
   --text-stat: clamp(2.75rem, 4.8vw, 4.5rem);
   --text-lead: clamp(1rem, 1.25vw, 1.125rem);

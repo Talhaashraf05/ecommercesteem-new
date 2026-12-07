@@ -12,14 +12,14 @@ describe("work groups", () => {
     expect(slugsIn("all")).toEqual(caseStudies.map((c) => c.slug));
   });
   it("maps Amazon services", () => {
-    expect(slugsIn("amazon")).toEqual(expect.arrayContaining(["hulkfit", "sinkliners", "bluestem"]));
+    expect(slugsIn("amazon")).toEqual(caseStudies.map((c) => c.slug));
   });
   it("maps email and SEO to Retention & SEO", () => {
     expect(inGroup(["email-marketing"], "retention")).toBe(true);
     expect(inGroup(["seo"], "retention")).toBe(true);
   });
   it("excludes studies with no service in the group", () => {
-    expect(slugsIn("amazon")).not.toContain("revival");
-    expect(slugsIn("retention")).not.toContain("hulkfit");
+    expect(inGroup(["seo"], "amazon")).toBe(false);
+    expect(slugsIn("retention")).not.toContain("nfinity");
   });
 });
