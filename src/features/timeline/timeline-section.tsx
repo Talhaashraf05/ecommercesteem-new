@@ -19,7 +19,7 @@ import { WORLD_DOTS } from "@/features/office-map/world-dots";
 import { sectionProgress } from "@/features/experience/timeline";
 import { subscribeToTicker } from "@/lib/animation/ticker";
 import { focusIndex, followFactor } from "./timeline-math";
-import { projectWaypoints, routePath, segmentProgress } from "./journey-geometry";
+import { branchPaths, projectWaypoints, routePath, segmentProgress } from "./journey-geometry";
 
 export interface TimelineSectionProps {
   items: TimelineItem[];
@@ -48,17 +48,30 @@ const DOTS_PATH = WORLD_DOTS.map(([lon, lat]) => {
   return `M${x.toFixed(2)} ${y.toFixed(2)}h0`;
 }).join("");
 
+// Three regional branches fanning out from the USA hub across all of North America:
+// Northern Canada, US West Coast, and Southern Mexico.
+const NORTH_AMERICA_TARGETS = [
+  { lon: -132.0, lat: 62.0 }, // Northern Canada / Alaska
+  { lon: -122.4, lat: 37.8 }, // US West Coast
+  { lon: -91.5, lat: 19.5 },  // Southern Mexico
+] as const;
+
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProps) => {
   const n = items.length;
   const pts = projectWaypoints(items);
   const routeD = routePath(pts);
+  const usaIdx = items.findIndex((it) => it.tag === "USA");
+  const naTargetPts = usaIdx >= 0 ? projectWaypoints(NORTH_AMERICA_TARGETS) : [];
+  const naPaths = usaIdx >= 0 ? branchPaths(pts[usaIdx], naTargetPts, 0.14) : [];
 
   const sectionRef = useRef<HTMLElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
   const revealRef = useRef<SVGPathElement>(null);
+  const naRevealRefs = useRef<(SVGPathElement | null)[]>([]);
+  const naPinRefs = useRef<(SVGCircleElement | null)[]>([]);
   const markerRef = useRef<SVGGElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
   const lineFillRef = useRef<HTMLSpanElement>(null);
@@ -126,6 +139,12 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
     const reset = () => {
       focused = -1;
       if (revealRef.current) revealRef.current.style.strokeDashoffset = "0";
+      naRevealRefs.current.forEach((path) => {
+        if (path) path.style.strokeDashoffset = "0";
+      });
+      naPinRefs.current.forEach((pin) => {
+        if (pin) pin.style.opacity = "";
+      });
       if (markerRef.current) markerRef.current.style.opacity = "";
       pinRefs.current.forEach((pin) => {
         if (pin) pin.style.opacity = "";
@@ -170,6 +189,15 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
       }
 
       const f = p * (n - 1);
+      // Fan out the 3 North America branch lines from the USA pin once the route reaches USA.
+      if (usaIdx >= 0) {
+        naRevealRefs.current.forEach((path, bIdx) => {
+          const branchP = clamp01((f - (usaIdx - 0.12 + bIdx * 0.06)) / 0.42);
+          if (path) path.style.strokeDashoffset = (1 - branchP).toFixed(4);
+          const dot = naPinRefs.current[bIdx];
+          if (dot) dot.style.opacity = branchP > 0.85 ? ((branchP - 0.85) / 0.15).toFixed(3) : "0";
+        });
+      }
       const pinOpacity = (i: number) => (i <= f ? "1" : Math.max(PIN_DIM, 1 - (i - f) * 0.9).toFixed(3));
       pinRefs.current.forEach((pin, i) => {
         if (pin) pin.style.opacity = pinOpacity(i);
@@ -283,6 +311,40 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
                 <path d={DOTS_PATH} strokeWidth={1.6} strokeLinecap="round" className="stroke-line-strong" fill="none" />
                 {/* Base route track under the red reveal. */}
                 <path ref={routeRef} d={routeD} fill="none" strokeWidth={0.45} strokeDasharray="1.2 1.2" strokeLinecap="round" strokeLinejoin="round" className="stroke-line-strong" />
+                {/* 3 North America coverage branches fanning out from the USA hub. */}
+                {naPaths.map((d, bIdx) => (
+                  <g key={`na-branch-${bIdx}`}>
+                    <path
+                      d={d}
+                      fill="none"
+                      strokeWidth={0.38}
+                      strokeDasharray="1.1 1.1"
+                      strokeLinecap="round"
+                      className="stroke-line-strong"
+                    />
+                    <path
+                      ref={(el) => {
+                        naRevealRefs.current[bIdx] = el;
+                      }}
+                      d={d}
+                      pathLength={1}
+                      fill="none"
+                      strokeWidth={0.65}
+                      strokeLinecap="round"
+                      className="stroke-brand [stroke-dasharray:1] [stroke-dashoffset:0] lg:motion-safe:[stroke-dashoffset:1] lg:motion-safe:will-change-[stroke-dashoffset]"
+                      style={{ filter: "drop-shadow(0 0 0.15rem var(--brand-glow))" }}
+                    />
+                    <circle
+                      ref={(el) => {
+                        naPinRefs.current[bIdx] = el;
+                      }}
+                      cx={naTargetPts[bIdx].x}
+                      cy={naTargetPts[bIdx].y}
+                      r={0.85}
+                      className="fill-brand-glow lg:motion-safe:opacity-0"
+                    />
+                  </g>
+                ))}
                 {/* Red route: drawn fully by default; the pinned frame reveals it on scroll. */}
                 <path
                   ref={revealRef}
@@ -347,7 +409,7 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
 
             {/* Milestones. Flowing list on mobile / reduced motion; on the pinned map they stack
                 into one caption card over the map, cross-fading to the focused milestone. */}
-            <div className="relative mt-10 lg:motion-safe:absolute lg:motion-safe:bottom-4 lg:motion-safe:left-4 lg:motion-safe:z-10 lg:motion-safe:mt-0 lg:motion-safe:w-[20rem] lg:motion-safe:rounded-3xl lg:motion-safe:border lg:motion-safe:border-line lg:motion-safe:bg-surface-card lg:motion-safe:p-7 lg:motion-safe:backdrop-blur-xl">
+            <div className="relative mt-10 lg:motion-safe:absolute lg:motion-safe:bottom-0 lg:motion-safe:left-0 lg:motion-safe:z-10 lg:motion-safe:mt-0 lg:motion-safe:w-[18.5rem] lg:motion-safe:rounded-3xl lg:motion-safe:border lg:motion-safe:border-line lg:motion-safe:bg-surface-card lg:motion-safe:p-5 lg:motion-safe:backdrop-blur-xl">
               {/* Left line beside the list; fills as the list scrolls (static under reduced motion). */}
               <span
                 aria-hidden="true"
@@ -373,9 +435,9 @@ export const TimelineSection = ({ items, heading, eyebrow }: TimelineSectionProp
                       className="absolute -left-10 top-10 size-3 rounded-full bg-brand shadow-[0_0_0.75rem_0.125rem_var(--brand-glow)] lg:motion-safe:hidden"
                     />
                     <p className="text-kicker font-semibold uppercase tracking-[0.2em] text-brand">{item.place}</p>
-                    <p className="mt-3 font-display text-stat font-semibold leading-none tracking-title text-gradient-brand">{item.year}</p>
-                    <h3 className="mt-4 font-display text-h3 font-semibold text-fg">{item.title}</h3>
-                    <p className="mt-3 text-muted">{item.body}</p>
+                    <p className="mt-2 font-display text-stat font-semibold leading-none tracking-title text-gradient-brand">{item.year}</p>
+                    <h3 className="mt-2.5 font-display text-h3 font-semibold text-fg">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
                   </li>
                 ))}
               </ol>

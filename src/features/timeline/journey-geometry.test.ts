@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAP_H, MAP_W, project } from "@/features/office-map/project";
-import { projectWaypoints, routePath, segmentProgress } from "./journey-geometry";
+import { branchPaths, projectWaypoints, routePath, segmentProgress } from "./journey-geometry";
 
 describe("projectWaypoints", () => {
   it("projects each waypoint with the shared map projection", () => {
@@ -45,6 +45,24 @@ describe("routePath", () => {
     const control = d.match(/Q([\d.-]+) ([\d.-]+)/);
     expect(control).not.toBeNull();
     expect(Number(control![2])).toBeGreaterThan(50);
+  });
+});
+
+describe("branchPaths", () => {
+  it("builds one curved arc from the origin to each target", () => {
+    const paths = branchPaths(
+      { x: 100, y: 50 },
+      [
+        { x: 70, y: 30 },
+        { x: 50, y: 50 },
+        { x: 75, y: 75 },
+      ],
+    );
+    expect(paths).toHaveLength(3);
+    for (const d of paths) {
+      expect(d.startsWith("M100.00 50.00")).toBe(true);
+      expect((d.match(/Q/g) ?? []).length).toBe(1);
+    }
   });
 });
 

@@ -36,7 +36,7 @@ export const aboutPage = {
     sisterCompany: {
       eyebrow: "Sister company · Web & Software Engineering",
       title: "{name}",
-      body: "{name} is our sister company dedicated to web development, custom software engineering, and digital product builds. From high-converting storefronts and web applications to custom integrations and internal tools, the Dev Steem team gives our clients dedicated technical firepower alongside their Amazon growth.",
+      body: "{name} is our sister company for web development, custom software, and digital builds — giving clients dedicated engineering alongside their Amazon growth.",
       locationLabel: "Registered in the United Kingdom · {address}",
     },
   },
