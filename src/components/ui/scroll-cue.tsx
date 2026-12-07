@@ -73,8 +73,11 @@ export const ScrollCue = ({ label = "Scroll to content" }: { label?: string }) =
     const target = header?.nextElementSibling as HTMLElement | null;
     const lenis = (window as unknown as { lenis?: LenisLike }).lenis;
     if (target) {
-      if (lenis) lenis.scrollTo(target, { offset: -HEADER });
-      else target.scrollIntoView({ behavior: "smooth" });
+      // Skip the section's own top padding so content lands just under the header.
+      const pad = parseFloat(getComputedStyle(target).paddingTop) || 0;
+      const top = target.getBoundingClientRect().top + window.scrollY + pad - HEADER;
+      if (lenis) lenis.scrollTo(top);
+      else window.scrollTo({ top, behavior: "smooth" });
       return;
     }
     const top = window.scrollY + window.innerHeight * 0.9;

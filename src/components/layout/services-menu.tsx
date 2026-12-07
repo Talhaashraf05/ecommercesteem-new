@@ -83,7 +83,7 @@ export const ServicesMenu = ({ groups }: { groups: ServiceNavGroup[] }) => {
           // 20rem audit card, so the panel stays tight instead of stretching.
           width: `min(${20 * groups.length + 22}rem, calc(100% - 2 * var(--spacing-gutter)))`,
         }}
-        className="absolute inset-x-0 top-full mx-auto pt-3"
+        className="absolute inset-x-0 top-full mx-auto pt-1"
       >
         <animated.div
           style={{

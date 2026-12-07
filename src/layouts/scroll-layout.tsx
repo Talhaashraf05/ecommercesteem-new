@@ -34,7 +34,7 @@ function ScrollController() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = new Lenis({ lerp: 0.08, smoothWheel: !reduce });
+    const lenis = new Lenis({ lerp: 0.12, smoothWheel: !reduce });
     (window as typeof window & { lenis: Lenis }).lenis = lenis;
     setLenis(lenis);
 

@@ -44,7 +44,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${assistant.variable}`}>
-      <body className="bg-bg font-sans text-fg">
+      {/* Browser extensions inject attributes on <body> (e.g. location="localhost"); ignore those. */}
+      <body className="bg-bg font-sans text-fg" suppressHydrationWarning>
         <ScrollLayout>
           <AdaptiveGrid coef={1} />
           <ReducedMotion />

@@ -69,7 +69,7 @@ export const createParticleRig = ({ container, tier, transparent, onContextLost 
   const camera = new THREE.PerspectiveCamera(fovFor(w / h), w / h, 0.1, 1000);
   camera.position.z = 8;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, config.maxDpr));
   renderer.setSize(w, h);
   renderer.autoClear = false;
