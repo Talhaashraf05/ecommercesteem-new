@@ -12,7 +12,7 @@ describe("core content", () => {
     S.SiteSchema.parse(C.site);
     z.array(S.OfficeSchema).length(3).parse(C.offices);
     z.array(S.StatSchema).length(3).parse(C.stats);
-    z.array(S.ClientSchema).length(8).parse(C.clients);
+    z.array(S.ClientSchema).length(18).parse(C.clients);
     z.array(S.TestimonialSchema).length(7).parse(C.testimonials);
     z.array(S.ProcessStepSchema).length(5).parse(C.processSteps);
     z.array(S.ValueSchema).length(5).parse(C.values);
@@ -104,7 +104,7 @@ describe("contact page", () => {
 
 describe("images", () => {
   it("every referenced image exists", () => {
-    const refs = [...C.services.map((s) => s.image), ...C.caseStudies.map((c) => c.image), ...C.caseStudies.flatMap((c) => [c.workImage, c.hoverImage, ...c.sections.flatMap((s) => (s.kind === "gallery" ? s.images.map((i) => i.src) : []))].filter((x) => x !== undefined)), ...C.homeWork.map((w) => w.image), "/images/team/dashboard.webp"];
+    const refs = [...C.services.map((s) => s.image), ...C.caseStudies.map((c) => c.image), ...C.caseStudies.flatMap((c) => [c.workImage, c.hoverImage, ...c.sections.flatMap((s) => (s.kind === "gallery" ? s.images.map((i) => i.src) : []))].filter((x) => x !== undefined)), ...C.homeWork.map((w) => w.image), "/images/team/dashboard-v2.webp"];
     for (const r of refs) expect(existsSync(pub(r)), r).toBe(true);
   });
   it("every optimised photo is at most 400 KB", () => {

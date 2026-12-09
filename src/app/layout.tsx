@@ -4,6 +4,7 @@ import { Assistant, Inter } from "next/font/google";
 import { Analytics } from "@/components/common/analytics";
 import { AdaptiveGrid } from "@/components/common/grid";
 import { ReducedMotion } from "@/components/common/reduced-motion";
+import { SiteLoader } from "@/components/common/site-loader";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ScrollLayout } from "@/layouts/scroll-layout";
@@ -49,6 +50,7 @@ export default function RootLayout({
         <ScrollLayout>
           <AdaptiveGrid coef={1} />
           <ReducedMotion />
+          <SiteLoader />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand-strong focus:px-4 focus:py-2"

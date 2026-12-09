@@ -249,7 +249,7 @@ const allCaseStudies: CaseStudy[] = [
     ],
     image: "/images/work/sturdy-essentials.webp",
     workImage: "/images/work/sturdy-essentials.webp",
-    hoverImage: "/images/thumbnails/sturdy-essentials.webp",
+    hoverImage: "/images/thumbnails/sturdy-essentials-v2.webp",
     verified: false,
   },
   {
@@ -443,7 +443,7 @@ const allCaseStudies: CaseStudy[] = [
     ],
     image: "/images/work/nfinity.webp",
     workImage: "/images/work/nfinity.webp",
-    hoverImage: "/images/thumbnails/nfinity.webp",
+    hoverImage: "/images/thumbnails/nfinity-v2.webp",
     verified: false,
   },
   {
@@ -623,7 +623,7 @@ const allCaseStudies: CaseStudy[] = [
     ],
     image: "/images/work/amrita.webp",
     workImage: "/images/work/amrita.webp",
-    hoverImage: "/images/thumbnails/amrita.webp",
+    hoverImage: "/images/thumbnails/amrita-v2.webp",
     verified: false,
   },
   {
@@ -811,7 +811,7 @@ const allCaseStudies: CaseStudy[] = [
     ],
     image: "/images/work/oceanics.webp",
     workImage: "/images/work/oceanics.webp",
-    hoverImage: "/images/thumbnails/oceanics.webp",
+    hoverImage: "/images/thumbnails/oceanics-v2.webp",
     verified: false,
   },
   {
@@ -995,8 +995,8 @@ const allCaseStudies: CaseStudy[] = [
         ],
       },
     ],
-    image: "/images/thumbnails/wondery-outdoors.webp",
-    hoverImage: "/images/thumbnails/wondery-outdoors.webp",
+    image: "/images/thumbnails/wondery-outdoors-v2.webp",
+    hoverImage: "/images/thumbnails/wondery-outdoors-v2.webp",
     verified: false,
   },
   {
@@ -1181,7 +1181,7 @@ const allCaseStudies: CaseStudy[] = [
     ],
     image: "/images/work/revival.webp",
     workImage: "/images/work/revival.webp",
-    hoverImage: "/images/thumbnails/revival.webp",
+    hoverImage: "/images/thumbnails/revival-v2.webp",
     verified: false,
   },
   {
@@ -1336,7 +1336,7 @@ const allCaseStudies: CaseStudy[] = [
     ],
     image: "/images/work/lorafied.webp",
     workImage: "/images/work/lorafied.webp",
-    hoverImage: "/images/thumbnails/lorafied.webp",
+    hoverImage: "/images/thumbnails/lorafied-v2.webp",
     verified: false,
   },
 ];

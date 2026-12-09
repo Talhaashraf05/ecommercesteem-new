@@ -72,7 +72,7 @@ export const LogoOrbit = ({ logos }: { logos: Client[] }) => {
     >
       {logos.map((logo, i) => (
         <div
-          key={logo.name}
+          key={logo.logo}
           ref={(el) => {
             cardRefs.current[i] = el;
           }}
