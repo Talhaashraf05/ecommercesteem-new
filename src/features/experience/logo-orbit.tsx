@@ -84,6 +84,7 @@ export const LogoOrbit = ({ logos }: { logos: Client[] }) => {
               alt=""
               width={logo.width}
               height={logo.height}
+              unoptimized
               className="max-h-12 w-auto max-w-full object-contain opacity-80 brightness-0 invert max-sm:max-h-9"
             />
           </div>

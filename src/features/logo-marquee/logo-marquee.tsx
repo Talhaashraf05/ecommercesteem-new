@@ -95,6 +95,7 @@ const Row = ({
                   // Explicit rendered size (not `w-auto`), so lazy-loaded copies have
                   // definite dimensions.
                   style={logoSize(client)}
+                  unoptimized
                   className="opacity-60 brightness-0 invert"
                 />
               </span>
