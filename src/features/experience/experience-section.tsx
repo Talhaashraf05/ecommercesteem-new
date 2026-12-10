@@ -90,7 +90,7 @@ export const ExperienceSection = ({ copy }: { copy: ExperienceCopy }) => {
         <div className="sr-only">
           <ul>
             {copy.logos.map((logo) => (
-              <li key={logo.name}>{logo.name}</li>
+              <li key={logo.logo}>{logo.name}</li>
             ))}
           </ul>
           <p>{copy.wave.eyebrow}</p>

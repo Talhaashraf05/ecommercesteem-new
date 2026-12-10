@@ -29,7 +29,7 @@ export const NextCase = ({ slug, client, metric, image, label }: NextCaseProps) 
       <Link
         ref={ref}
         href={`/work/${slug}`}
-        className="group relative isolate flex overflow-hidden bg-surface px-gutter py-12 focus-visible:-outline-offset-4 md:py-16 lg:h-[50vh] lg:min-h-[22rem] lg:items-end lg:pt-0"
+        className="group relative isolate flex overflow-hidden bg-surface px-gutter py-12 focus-visible:-outline-offset-4 md:py-16 lg:aspect-video lg:items-end lg:pt-0"
       >
         {/* lg+ reduced motion and keyboard focus: the photo is always there. */}
         <Image

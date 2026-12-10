@@ -20,7 +20,18 @@ export interface LogoMarqueeProps {
 const COPIES = 6; // repeats of the set; half the track always overflows the viewport
 const ONE_SET = 100 / COPIES; // percent width of one set
 const FOLLOW = 0.08; // per-frame low-pass toward the scroll target (soft drift)
-const LOGO_HEIGHT_REM = 2.25; // matches h-9
+// Optical sizing: every logo gets the same visual area, so wide wordmarks and
+// square marks read as equal weight. Clamped so neither extreme dominates.
+const LOGO_AREA_REM2 = 18.75; // ≈ 120×40px for a 3:1 wordmark
+const LOGO_MAX_H_REM = 3; // 48px — caps square marks
+const LOGO_MAX_W_REM = 10; // 160px — caps very wide wordmarks
+
+const logoSize = ({ width, height }: Client) => {
+  const aspect = width / height;
+  let h = Math.min(Math.sqrt(LOGO_AREA_REM2 / aspect), LOGO_MAX_H_REM);
+  if (h * aspect > LOGO_MAX_W_REM) h = LOGO_MAX_W_REM / aspect;
+  return { width: `${h * aspect}rem`, height: `${h}rem` };
+};
 
 const Row = ({
   clients,
@@ -81,10 +92,11 @@ const Row = ({
                   alt={exposed ? client.name : ""}
                   width={client.width}
                   height={client.height}
-                  // Explicit rendered width (h-9 = 2.25rem at the logo's aspect) rather
-                  // than `w-auto`, so lazy-loaded copies have definite dimensions.
-                  style={{ width: `${(LOGO_HEIGHT_REM * client.width) / client.height}rem` }}
-                  className="h-9 opacity-60 brightness-0 invert"
+                  // Explicit rendered size (not `w-auto`), so lazy-loaded copies have
+                  // definite dimensions.
+                  style={logoSize(client)}
+                  unoptimized
+                  className="opacity-60 brightness-0 invert"
                 />
               </span>
             );

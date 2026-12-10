@@ -10,7 +10,7 @@ export const services: Service[] = [
     summary: "End-to-end Amazon support, from product research and listings to storefront design, A+ content and account health.",
     description:
       "Maximize your success on Amazon with our end-to-end FBA services. From product research and listing creation to optimization, storefront design, and A+ content, we help brands dominate the marketplace. Our strategies are designed to increase visibility, boost conversions, and improve overall brand performance on Amazon. Whether you're launching a new product or scaling an existing catalog, we provide comprehensive solutions that handle every aspect of your Amazon business, so you can focus on growth while we manage the details.",
-    image: "/images/services/amazon-account-management.webp",
+    image: "/images/services/amazon-account-management-v2.webp",
     included: [
       "End-to-end product launch strategy and listing optimization",
       "Optimized listings with SEO-driven copy and A+ content",
@@ -41,7 +41,7 @@ export const services: Service[] = [
     summary: "Sponsored Products, Brands and Display campaigns managed daily for profitable growth, not just spend.",
     description:
       "We build and manage Amazon advertising around your margins. Every campaign is structured by intent, every keyword is harvested from real search-term data, and bids are adjusted daily against your target ACoS and TACoS so ad spend compounds into organic rank.",
-    image: "/images/services/amazon-ppc.webp",
+    image: "/images/services/amazon-ppc-v4.webp",
     included: [
       "Account and campaign structure audit",
       "Sponsored Products, Brands and Display management",
@@ -74,7 +74,7 @@ export const services: Service[] = [
     summary: "Keyword-rich listings, A+ content and storefronts that rank higher and convert more of the traffic you pay for.",
     description:
       "Your listing is your salesperson. We research the terms shoppers actually use, write titles, bullets and descriptions that rank and persuade, and design A+ content and Brand Store pages that lift conversion across your catalog.",
-    image: "/images/services/amazon-listings-a-plus.webp",
+    image: "/images/services/amazon-listings-a-plus-v4.webp",
     included: [
       "Keyword research from search-volume data",
       "Title, bullet point and description copywriting",

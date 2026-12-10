@@ -11,10 +11,10 @@ export interface HomeWorkItem {
 }
 
 export const homeWork: HomeWorkItem[] = [
-  { slug: "amrita", client: "Amrita", headline: "-50% TACoS in 25 days", image: "/images/thumbnails/amrita.webp", href: "/work/amrita" },
-  { slug: "lorafied", client: "LORAfied", headline: "$21K Launch-day sales", image: "/images/thumbnails/lorafied.webp", href: "/work/lorafied" },
-  { slug: "nfinity", client: "Nfinity", headline: "+44.7% Year-over-year sales growth", image: "/images/thumbnails/nfinity.webp", href: "/work/nfinity" },
-  { slug: "revival", client: "Revival", headline: "+66% Monthly net profit", image: "/images/thumbnails/revival.webp", href: "/work/revival" },
-  { slug: "sturdy-essentials", client: "Sturdy Essentials", headline: "+417% Net profit in three months", image: "/images/thumbnails/sturdy-essentials.webp", href: "/work/sturdy-essentials" },
-  { slug: "wondery-outdoors", client: "Wondery Outdoors", headline: "+182% Sales growth in 90 days", image: "/images/thumbnails/wondery-outdoors.webp", href: "/work/wondery-outdoors" },
+  { slug: "amrita", client: "Amrita", headline: "-50% TACoS in 25 days", image: "/images/thumbnails/amrita-v2.webp", href: "/work/amrita" },
+  { slug: "lorafied", client: "LORAfied", headline: "$21K Launch-day sales", image: "/images/thumbnails/lorafied-v2.webp", href: "/work/lorafied" },
+  { slug: "nfinity", client: "Nfinity", headline: "+44.7% Year-over-year sales growth", image: "/images/thumbnails/nfinity-v2.webp", href: "/work/nfinity" },
+  { slug: "revival", client: "Revival", headline: "+66% Monthly net profit", image: "/images/thumbnails/revival-v2.webp", href: "/work/revival" },
+  { slug: "sturdy-essentials", client: "Sturdy Essentials", headline: "+417% Net profit in three months", image: "/images/thumbnails/sturdy-essentials-v2.webp", href: "/work/sturdy-essentials" },
+  { slug: "wondery-outdoors", client: "Wondery Outdoors", headline: "+182% Sales growth in 90 days", image: "/images/thumbnails/wondery-outdoors-v2.webp", href: "/work/wondery-outdoors" },
 ];
