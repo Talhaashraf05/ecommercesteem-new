@@ -30,6 +30,8 @@ export interface AnimatedHeadingProps {
   alpha?: (fraction: number) => number;
   /** When set, the cascade starts once true instead of on scroll-in. */
   startWhen?: boolean;
+  /** Cascade length in ms; default 1400. */
+  duration?: number;
 }
 
 const RISE = 16; // px each letter rises from
@@ -42,6 +44,7 @@ export const AnimatedHeading = ({
   id,
   alpha,
   startWhen,
+  duration,
 }: AnimatedHeadingProps) => {
   const Tag = as as ElementType;
   const hasDigit = /\d/.test(text);
@@ -53,7 +56,7 @@ export const AnimatedHeading = ({
   // Digit / numeric headings stay static (hook still called — order stable).
   const { p, rootRef, localProg } = useRevealCascade(
     hasDigit ? 0 : total,
-    startWhen === undefined ? undefined : { startWhen },
+    { startWhen, duration },
   );
 
   if (hasDigit) {

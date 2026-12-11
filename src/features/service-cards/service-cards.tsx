@@ -41,7 +41,7 @@ const Card = ({ item }: { item: ServiceCardItem }) => {
     el.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
   return (
-    <li className="min-w-0">
+    <li className="min-w-0 basis-full sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-3.75rem)/4)]">
       <Hover tag="div" from={{ y: 0 }} to={{ y: -8 }} config={SOFT} className="h-full">
         <Link
           ref={ref}
@@ -106,7 +106,8 @@ export const ServiceCards = ({ eyebrow, heading, lead, cta, items }: ServiceCard
           {cta.label}
         </ButtonLink>
       </div>
-      <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Flex-wrap, not grid: a short row (e.g. 3 cards) centres instead of leaving a gap. */}
+      <ul className="mt-14 flex flex-wrap justify-center gap-5">
         {items.map((item) => (
           <Card key={item.slug} item={item} />
         ))}
