@@ -31,6 +31,8 @@ export interface RevealCascade<T extends HTMLElement = HTMLElement> {
 export interface RevealCascadeOptions {
   /** When provided, the cascade starts once this flag is true (instead of on scroll-in). */
   startWhen?: boolean;
+  /** Cascade length in ms; default DURATION. */
+  duration?: number;
 }
 
 export function useRevealCascade<T extends HTMLElement = HTMLElement>(
@@ -45,6 +47,7 @@ export function useRevealCascade<T extends HTMLElement = HTMLElement>(
   // Flag-gated items (the experience wave heading) start hidden until their flag.
   const p = useSpringValue(gated ? 0 : 1);
   const startWhen = options?.startWhen;
+  const duration = options?.duration ?? DURATION;
 
   useEffect(() => {
     const reduce = window.matchMedia(
@@ -64,7 +67,7 @@ export function useRevealCascade<T extends HTMLElement = HTMLElement>(
         (time) => {
           if (done) return;
           if (t0 === null) t0 = time;
-          const t = Math.min((time - t0) / DURATION, 1);
+          const t = Math.min((time - t0) / duration, 1);
           p.set(t);
           if (t >= 1) {
             done = true;
@@ -106,7 +109,7 @@ export function useRevealCascade<T extends HTMLElement = HTMLElement>(
       io.disconnect();
       unsubscribe();
     };
-  }, [p, gated, startWhen]);
+  }, [p, gated, startWhen, duration]);
 
   const localProg = useMemo(
     () => (v: number, i: number) => staggerProgress(v, i, total),

@@ -91,6 +91,7 @@ export const WaveOverlay = ({ eyebrow, title, body }: { eyebrow: string; title: 
         <AnimatedHeading
           as="div"
           startWhen={startWhen}
+          duration={700}
           className="font-display text-display-sm font-semibold leading-title tracking-title"
         >
           {title}
